@@ -1,5 +1,6 @@
 @echo off
 setlocal
 cd /d "%~dp0.."
-py -3.12 -m pip install -r requirements.txt
+python -m pip install -r requirements.txt
+python tools\preparar_memoria_semantica.py
 pause

@@ -11,3 +11,17 @@ htmlcov/
 *.log
 .DS_Store
 Thumbs.db
+
+# CorePulse-IA Agent EP2 runtime
+.corepulse_agent/
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Temporales del generador de gráficos PowerPoint
+.chart-data-*/
+
+# Los paquetes se generan fuera del repositorio
+*_Paquetes/

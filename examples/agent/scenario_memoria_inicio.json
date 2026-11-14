@@ -1,0 +1,10 @@
+{
+  "scenario_id": "memoria_inicio",
+  "description": "Primera ejecución: registrar antecedente del equipo LAB-VALPO-17 en el caso persistente.",
+  "session_id": "INC-MEMORIA-EP2",
+  "turns": [{
+    "query": "Analiza CPU del equipo LAB-VALPO-17. El usuario informa lentitud al abrir aplicaciones; conserva este antecedente para el seguimiento.",
+    "telemetry": {"cpu_vendor": "AMD", "cpu_model": "AMD Ryzen 7 5800H", "cpu_usage": 30, "cpu_temperature": 55, "ram_usage": 50},
+    "write_report": false
+  }]
+}
