@@ -1,0 +1,25 @@
+CorePulse-IA | langgraph | groq
+Caso: Primera ejecución: registrar antecedente del equipo LAB-VALPO-17 en el caso persistente.
+
+Turno 1/1 | Ruta: cpu | Prioridad: normal
+  Decisión: Continuar monitoreo
+  Motivo: No se detectan umbrales que requieran escalamiento automático.
+  Datos: CPU: 30 % | Temperatura CPU: 55 °C | RAM: 50 %
+  Memoria recuperada: 0 eventos recientes; 0 antecedentes persistentes.
+  Herramientas: memory_recall -> consult_telemetry -> consult_knowledge -> reason_conditions ->
+    memory_persist
+  Interpretación: Observación: el uso de CPU es 30 % y la temperatura 55 °C, ambos dentro de rangos
+    normales según la especificación Tjmax de 105 °C para el Ryzen 7 5800H [S1]. La RAM está al 50 %
+    de uso, también dentro de lo esperado. No hay datos disponibles para GPU, almacenamiento,
+    latencia de red o estado del sistema, por lo que no se puede evaluar su influencia en la
+    lentitud reportada. Hipótesis: la lentitud al abrir…
+  - Revisar y, si es necesario, cerrar procesos en segundo plano que consuman recursos; esta acción
+    es segura y reversible [S3].
+  - Comprobar el espacio libre y la salud del disco (por ejemplo, usando la herramienta de
+    comprobación de errores del sistema) para descartar cuellos de botella de I/O [S4].
+  - Actualizar controladores de chipset y del sistema operativo a sus versiones más recientes para
+    asegurar un rendimiento óptimo [S4].
+  Fuentes RAG: 4 | Validación: PASS
+
+Resultado: 1/1 turnos con validación correcta.
+Evidencia completa: C:\Users\maxim\Documents\Proyectos\CorePulse-IA\evidence\ep2\entrega_20261114T025819Z\groq_memoria_inicio.json

@@ -1,0 +1,67 @@
+CorePulse-IA | langgraph | groq
+Caso: Caso organizacional simulado: mesa de ayuda recibe un equipo lento, cambia la condición térmica y solicita registro final.
+
+Turno 1/3 | Ruta: general | Prioridad: normal
+  Decisión: Continuar monitoreo
+  Motivo: No se detectan umbrales que requieran escalamiento automático.
+  Datos: CPU: 88 % | Temperatura CPU: 82 °C | RAM: 68 % | Disco: 63 % | Sistema: degradado
+  Memoria recuperada: 0 eventos recientes; 0 recuerdos persistentes.
+  Herramientas: memory_recall -> consult_telemetry -> consult_knowledge -> reason_conditions ->
+    memory_persist
+  Interpretación: Observación: el CPU muestra 88 % de uso y 82 °C, RAM 68 %, almacenamiento 63 %,
+    estado del sistema degradado. Hipótesis: la alta carga del CPU bajo una temperatura cercana al
+    límite (pero por debajo de 105 °C) podría estar provocando el estado degradado y existe riesgo
+    de throttling si la temperatura aumenta. Incertidumbre: no se dispone de datos de GPU ni de
+    latencia de red, por lo que no se puede determinar su…
+  - Reducir la carga del CPU cerrando aplicaciones innecesarias o limitando procesos intensivos para
+    mantener el uso por debajo del 70 % y la temperatura bajo 80 °C, minimizando riesgo de
+    throttling [S2]
+  - Verificar y limpiar el sistema de refrigeración (ventiladores, disipador) para asegurar que la
+    temperatura no supere el Tjmax de 105 °C; acción segura y reversible [S1]
+  Fuentes RAG: 4 | Validación: PASS
+
+Turno 2/3 | Ruta: cpu | Prioridad: alta
+  Decisión: Escalar el caso y diagnosticar
+  Motivo: Temperatura crítica/alta detectada: escalar revisión y priorizar refrigeración. Se
+    incorporó memoria recuperada de turnos previos.
+  Datos: CPU: 97 % | Temperatura CPU: 96 °C | RAM: 70 % | Disco: 63 % | Sistema: degradado
+  Memoria recuperada: 2 eventos recientes; 1 recuerdos persistentes.
+  Herramientas: memory_recall -> consult_telemetry -> consult_knowledge -> reason_conditions ->
+    escalate_case -> memory_persist
+  Interpretación: Observación: el CPU muestra 97 % de uso y 96 °C de temperatura, lo que está cerca
+    del límite máximo de 105 °C especificado para el AMD Ryzen 7 5800H [S1]. El estado del sistema
+    está marcado como degradado. La RAM está al 70 % y el almacenamiento al 63 %. GPU y latencia de
+    red no disponen de datos (N/A). Hipótesis: la alta carga del CPU combinada con una temperatura
+    elevada podría estar contribuyendo al estado…
+  - Reducir la carga del CPU cerrando aplicaciones o procesos no esenciales para evitar que la
+    temperatura se acerque al Tjmax y prevenir throttling [S1][S3].
+  - Mejorar la refrigeración del equipo: limpiar ventiladores, asegurar flujo de aire y, si es
+    posible, usar una base de refrigeración externa [S1].
+  - Monitorear continuamente la temperatura y el uso del CPU; si la temperatura supera 100 °C,
+    considerar suspender tareas intensivas hasta que se enfríe [S1][S3].
+  Fuentes RAG: 4 | Validación: PASS
+
+Turno 3/3 | Ruta: general | Prioridad: media
+  Decisión: Diagnosticar antes de aplicar cambios
+  Motivo: Uso elevado detectado: profundizar diagnóstico antes de concluir. Se incorporó memoria
+    recuperada de turnos previos.
+  Datos: CPU: 91 % | Temperatura CPU: 89 °C | RAM: 69 % | Disco: 63 % | Sistema: en observación
+  Memoria recuperada: 4 eventos recientes; 2 recuerdos persistentes.
+  Herramientas: memory_recall -> consult_telemetry -> consult_knowledge -> reason_conditions ->
+    write_case_report -> memory_persist
+  Interpretación: Observación: la CPU muestra un uso del 91 % y una temperatura de 89 °C; la RAM
+    está al 69 % y el almacenamiento al 63 %. Los valores de GPU, latencia de red y otros
+    componentes aparecen como N/A, por lo que no se pueden evaluar. Hipótesis: el elevado uso de CPU
+    combinado con una temperatura cercana al límite máximo (105 °C para el AMD Ryzen 7 5800H) podría
+    estar contribuyendo al estado "en observación" y existe…
+  - Reducir la carga de la CPU cerrando aplicaciones o procesos no esenciales para evitar que la
+    temperatura se acerque al límite y prevenir throttling [S2].
+  - Verificar y mejorar la ventilación del sistema (limpiar filtros, asegurar flujo de aire) como
+    medida segura y reversible para mantener la temperatura bajo control [S2].
+  - Establecer monitoreo continuo de la temperatura y uso de CPU, registrando cualquier incremento
+    que supere los 95 °C para actuar antes de alcanzar el Tjmax [S3].
+  Fuentes RAG: 4 | Validación: PASS
+  Informe: C:\Users\maxim\Documents\Proyectos\CorePulse-IA_EP1             INGENIERÍA DE SOLUCIONES CON INTELIGENCIA ARTIFICIAL\evidence\ep2\entrega_20261102T205556Z\groq_multietapa\reports\inc-2026-001_20261102T205634Z.md
+
+Resultado: 3/3 turnos con validación correcta.
+Evidencia completa: C:\Users\maxim\Documents\Proyectos\CorePulse-IA_EP1             INGENIERÍA DE SOLUCIONES CON INTELIGENCIA ARTIFICIAL\evidence\ep2\entrega_20261102T205556Z\groq_multietapa.json

@@ -1,0 +1,73 @@
+CorePulse-IA | langgraph | groq
+Caso: Caso organizacional simulado: mesa de ayuda recibe un equipo lento, cambia la condición térmica y solicita registro final.
+
+Turno 1/3 | Ruta: general | Prioridad: normal
+  Decisión: Continuar monitoreo
+  Motivo: No se detectan umbrales que requieran escalamiento automático.
+  Datos: CPU: 88 % | Temperatura CPU: 82 °C | RAM: 68 % | Disco: 63 % | Sistema: degradado
+  Memoria recuperada: 0 eventos recientes; 0 recuerdos persistentes.
+  Herramientas: memory_recall -> consult_telemetry -> consult_knowledge -> reason_conditions ->
+    memory_persist
+  Interpretación: Observación: el CPU muestra un uso del 88 % y una temperatura de 82 °C; la RAM y
+    el almacenamiento están al 68 % y 63 % respectivamente; el estado del sistema está marcado como
+    degradado. Hipótesis: la alta carga del CPU y la temperatura elevada pueden estar contribuyendo
+    a la lentitud percibida, ya que bajo carga sostenida el procesador puede acercarse a su límite
+    térmico y activar mecanismos de reducción de…
+  - Reducir la carga del CPU cerrando aplicaciones o procesos intensivos y volver a medir el uso y
+    la temperatura; esta acción es segura y reversible [S3].
+  - Mejorar la disipación térmica del equipo (limpiar ventiladores, asegurar flujo de aire, usar una
+    base refrigerante) para mantener la temperatura del CPU por debajo de niveles críticos y evitar
+    throttling [S2].
+  - Monitorear continuamente la temperatura y el uso del CPU; si la temperatura supera los 90 °C de
+    forma sostenida, considerar revisar la pasta térmica o el sistema de refrigeración [S2].
+  Fuentes RAG: 4 | Validación: PASS
+
+Turno 2/3 | Ruta: cpu | Prioridad: alta
+  Decisión: Escalar el caso y diagnosticar
+  Motivo: Temperatura crítica/alta detectada: escalar revisión y priorizar refrigeración. Se
+    incorporó memoria recuperada de turnos previos.
+  Datos: CPU: 97 % | Temperatura CPU: 96 °C | RAM: 70 % | Disco: 63 % | Sistema: degradado
+  Memoria recuperada: 2 eventos recientes; 1 recuerdos persistentes.
+  Herramientas: memory_recall -> consult_telemetry -> consult_knowledge -> reason_conditions ->
+    escalate_case -> memory_persist
+  Interpretación: Observación: la telemetría muestra un uso de CPU del 97 % y una temperatura de 96
+    °C, mientras que la RAM y el almacenamiento están al 70 % y 63 % respectivamente y el estado del
+    sistema está marcado como degradado. Hipótesis: el uso sostenido al máximo y la temperatura
+    cercana al límite térmico pueden estar provocando reducción de rendimiento (throttling) y, por
+    ende, la degradación percibida. Incertidumbre: no se…
+  - Reducir la carga de la CPU cerrando aplicaciones no esenciales o limitando procesos intensivos
+    hasta que la temperatura baje por debajo de 90 °C (acción reversible y segura) [S3][S1].
+  - Mejorar la refrigeración del equipo: asegurar que los ventiladores funcionen, limpiar polvo de
+    disipadores y mantener una buena ventilación del chasis [S3][S1].
+  - Configurar el plan de energía para limitar el máximo rendimiento de la CPU (p. ej., modo
+    equilibrado) mientras se monitoriza la temperatura; esta medida es reversible y no afecta la
+    integridad del hardware [S3].
+  Fuentes RAG: 4 | Validación: PASS
+
+Turno 3/3 | Ruta: general | Prioridad: media
+  Decisión: Diagnosticar antes de aplicar cambios
+  Motivo: Uso elevado detectado: profundizar diagnóstico antes de concluir. Se incorporó memoria
+    recuperada de turnos previos.
+  Datos: CPU: 91 % | Temperatura CPU: 89 °C | RAM: 69 % | Disco: 63 % | Sistema: en observación
+  Memoria recuperada: 4 eventos recientes; 2 recuerdos persistentes.
+  Herramientas: memory_recall -> consult_telemetry -> consult_knowledge -> reason_conditions ->
+    write_case_report -> memory_persist
+  Interpretación: Observación: la telemetría muestra un uso de CPU del 91 %, una temperatura de 89
+    °C, uso de RAM del 69 %, uso de almacenamiento del 63 % y el estado del sistema está en
+    observación. Los valores de GPU, latencia de red y otros sensores aparecen como N/A. Hipótesis:
+    el uso elevado de CPU combinado con una temperatura cercana a los límites térmicos del
+    procesador puede estar provocando reducción de rendimiento…
+  - Reducir la carga de trabajo del CPU (por ejemplo, cerrar aplicaciones intensivas) para permitir
+    que la temperatura disminuya y evitar posibles throttling, respaldado por la especificación
+    térmica del procesador [S2].
+  - Mejorar la ventilación del equipo (limpiar ventiladores, asegurar flujo de aire) como medida
+    segura y reversible para mantener la temperatura bajo control, siguiendo buenas prácticas de
+    gestión térmica [S2].
+  - Continuar monitoreando la telemetría de CPU y temperatura; si la temperatura supera 100 °C o el
+    uso permanece por encima del 90 % durante períodos prolongados, considerar una revisión de la
+    solución de enfriamiento,…
+  Fuentes RAG: 4 | Validación: PASS
+  Informe: C:\Users\maxim\Documents\Proyectos\CorePulse-IA\evidence\ep2\entrega_20261104T034532Z\groq_multietapa\reports\inc-2026-001_20261104T034601Z.md
+
+Resultado: 3/3 turnos con validación correcta.
+Evidencia completa: C:\Users\maxim\Documents\Proyectos\CorePulse-IA\evidence\ep2\entrega_20261104T034532Z\groq_multietapa.json

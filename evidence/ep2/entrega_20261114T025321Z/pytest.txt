@@ -1,0 +1,13 @@
+..................F.......................................               [100%]
+================================== FAILURES ===================================
+_______________ test_multiturn_agent_recalls_memory_and_adapts ________________
+
+tmp_path = WindowsPath('C:/Users/maxim/Documents/Proyectos/CorePulse-IA/.corepulse_agent/pytest_20261114T025321Z/test_multiturn_agent_recalls_m0')
+
+>   ???
+E   assert []
+
+C:\Users\maxim\Documents\Proyectos\CorePulse-IA_EP1             INGENIERÍA DE SOLUCIONES CON INTELIGENCIA ARTIFICIAL\tests\corepulse_ai\test_agent_workflow_ep2.py:31: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/corepulse_ai/test_agent_workflow_ep2.py::test_multiturn_agent_recalls_memory_and_adapts
+1 failed, 57 passed in 21.31s

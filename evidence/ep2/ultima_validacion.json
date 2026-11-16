@@ -1,0 +1,201 @@
+{
+  "generated_at_utc": "2026-11-14T03:00:58.149349+00:00",
+  "all_passed": true,
+  "steps": [
+    {
+      "name": "semantic_model",
+      "exit_code": 0,
+      "arguments": [
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA\\tools\\preparar_memoria_semantica.py",
+        "--offline"
+      ]
+    },
+    {
+      "name": "pytest",
+      "exit_code": 0,
+      "arguments": [
+        "-m",
+        "pytest",
+        "-q",
+        "--basetemp",
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA\\.corepulse_agent\\pytest_20261114T025819Z"
+      ]
+    },
+    {
+      "name": "self_check_ep1",
+      "exit_code": 0,
+      "arguments": [
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA\\tools\\isy0101_self_check.py"
+      ]
+    },
+    {
+      "name": "self_check_ep2",
+      "exit_code": 0,
+      "arguments": [
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA\\tools\\isy0101_ep2_self_check.py"
+      ]
+    },
+    {
+      "name": "mock_multietapa",
+      "exit_code": 0,
+      "arguments": [
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA\\tools\\corepulse_agent_cli.py",
+        "--framework",
+        "langgraph",
+        "--provider",
+        "mock",
+        "--scenario",
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA\\examples\\agent\\scenario_incidente_multietapa.json",
+        "--memory-db",
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA\\evidence\\ep2\\entrega_20261114T025819Z\\mock_multietapa\\memory.sqlite3",
+        "--output-dir",
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA\\evidence\\ep2\\entrega_20261114T025819Z\\mock_multietapa\\reports",
+        "--evidence",
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA\\evidence\\ep2\\entrega_20261114T025819Z\\mock_multietapa.json"
+      ]
+    },
+    {
+      "name": "mock_na",
+      "exit_code": 0,
+      "arguments": [
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA\\tools\\corepulse_agent_cli.py",
+        "--framework",
+        "langgraph",
+        "--provider",
+        "mock",
+        "--scenario",
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA\\examples\\agent\\scenario_sensor_na.json",
+        "--memory-db",
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA\\evidence\\ep2\\entrega_20261114T025819Z\\mock_na\\memory.sqlite3",
+        "--output-dir",
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA\\evidence\\ep2\\entrega_20261114T025819Z\\mock_na\\reports",
+        "--evidence",
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA\\evidence\\ep2\\entrega_20261114T025819Z\\mock_na.json"
+      ]
+    },
+    {
+      "name": "mock_memoria_inicio",
+      "exit_code": 0,
+      "arguments": [
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA\\tools\\corepulse_agent_cli.py",
+        "--framework",
+        "langgraph",
+        "--provider",
+        "mock",
+        "--scenario",
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA\\examples\\agent\\scenario_memoria_inicio.json",
+        "--memory-db",
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA\\evidence\\ep2\\entrega_20261114T025819Z\\mock_memoria\\memory.sqlite3",
+        "--output-dir",
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA\\evidence\\ep2\\entrega_20261114T025819Z\\mock_memoria_inicio\\reports",
+        "--evidence",
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA\\evidence\\ep2\\entrega_20261114T025819Z\\mock_memoria_inicio.json"
+      ]
+    },
+    {
+      "name": "mock_memoria_retomar",
+      "exit_code": 0,
+      "arguments": [
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA\\tools\\corepulse_agent_cli.py",
+        "--framework",
+        "langgraph",
+        "--provider",
+        "mock",
+        "--scenario",
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA\\examples\\agent\\scenario_memoria_retomar.json",
+        "--memory-db",
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA\\evidence\\ep2\\entrega_20261114T025819Z\\mock_memoria\\memory.sqlite3",
+        "--output-dir",
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA\\evidence\\ep2\\entrega_20261114T025819Z\\mock_memoria_retomar\\reports",
+        "--evidence",
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA\\evidence\\ep2\\entrega_20261114T025819Z\\mock_memoria_retomar.json"
+      ]
+    },
+    {
+      "name": "groq_multietapa",
+      "exit_code": 0,
+      "arguments": [
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA\\tools\\corepulse_agent_cli.py",
+        "--framework",
+        "langgraph",
+        "--provider",
+        "groq",
+        "--scenario",
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA\\examples\\agent\\scenario_incidente_multietapa.json",
+        "--memory-db",
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA\\evidence\\ep2\\entrega_20261114T025819Z\\groq_multietapa\\memory.sqlite3",
+        "--output-dir",
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA\\evidence\\ep2\\entrega_20261114T025819Z\\groq_multietapa\\reports",
+        "--evidence",
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA\\evidence\\ep2\\entrega_20261114T025819Z\\groq_multietapa.json"
+      ]
+    },
+    {
+      "name": "groq_na",
+      "exit_code": 0,
+      "arguments": [
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA\\tools\\corepulse_agent_cli.py",
+        "--framework",
+        "langgraph",
+        "--provider",
+        "groq",
+        "--scenario",
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA\\examples\\agent\\scenario_sensor_na.json",
+        "--memory-db",
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA\\evidence\\ep2\\entrega_20261114T025819Z\\groq_na\\memory.sqlite3",
+        "--output-dir",
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA\\evidence\\ep2\\entrega_20261114T025819Z\\groq_na\\reports",
+        "--evidence",
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA\\evidence\\ep2\\entrega_20261114T025819Z\\groq_na.json"
+      ]
+    },
+    {
+      "name": "groq_memoria_inicio",
+      "exit_code": 0,
+      "arguments": [
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA\\tools\\corepulse_agent_cli.py",
+        "--framework",
+        "langgraph",
+        "--provider",
+        "groq",
+        "--scenario",
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA\\examples\\agent\\scenario_memoria_inicio.json",
+        "--memory-db",
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA\\evidence\\ep2\\entrega_20261114T025819Z\\groq_memoria\\memory.sqlite3",
+        "--output-dir",
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA\\evidence\\ep2\\entrega_20261114T025819Z\\groq_memoria_inicio\\reports",
+        "--evidence",
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA\\evidence\\ep2\\entrega_20261114T025819Z\\groq_memoria_inicio.json"
+      ]
+    },
+    {
+      "name": "groq_memoria_retomar",
+      "exit_code": 0,
+      "arguments": [
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA\\tools\\corepulse_agent_cli.py",
+        "--framework",
+        "langgraph",
+        "--provider",
+        "groq",
+        "--scenario",
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA\\examples\\agent\\scenario_memoria_retomar.json",
+        "--memory-db",
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA\\evidence\\ep2\\entrega_20261114T025819Z\\groq_memoria\\memory.sqlite3",
+        "--output-dir",
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA\\evidence\\ep2\\entrega_20261114T025819Z\\groq_memoria_retomar\\reports",
+        "--evidence",
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA\\evidence\\ep2\\entrega_20261114T025819Z\\groq_memoria_retomar.json"
+      ]
+    },
+    {
+      "name": "semantic_retrieval",
+      "exit_code": 0,
+      "arguments": [
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA\\tools\\demo_memoria_semantica_ep2.py",
+        "--evidence",
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA\\evidence\\ep2\\entrega_20261114T025819Z\\semantic_retrieval.json"
+      ]
+    }
+  ],
+  "evidence_directory": "evidence\\ep2\\entrega_20261114T025819Z"
+}

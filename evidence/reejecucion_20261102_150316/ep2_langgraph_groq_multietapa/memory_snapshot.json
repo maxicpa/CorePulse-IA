@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "session_id": "INC-2026-001",
+    "kind": "case_turn",
+    "content": "Ruta general; prioridad normal; decisión continuar_monitoreo. Resumen: Observación: el CPU muestra un uso del 88 % y una temperatura de 82 °C; la RAM está al 68 % y el almacenamiento al 63 %; el estado del sistema está degradado. Hipótesis: el elevado uso y temperatura del CPU pueden estar contribuyendo al estado degradado, potencialmente acercándose a condiciones de estrangulamiento térmico si la carga persiste. Incertidumbre: no se dispone de datos de GPU ni de latencia de red, por lo que no se puede evaluar su impacto en el rendimiento; tampoco se puede confirmar si la temperatura alcanzará límites críticos sin monitoreo continuo. Validación=PASS.",
+    "metadata_json": "{\"decision\": \"continuar_monitoreo\", \"priority\": \"normal\", \"route\": \"general\"}",
+    "created_at_utc": "2026-11-02T18:05:01.767159+00:00"
+  },
+  {
+    "id": 2,
+    "session_id": "INC-2026-001",
+    "kind": "case_turn",
+    "content": "Ruta cpu; prioridad high; decisión escalar_y_diagnosticar. Resumen: Observación: el CPU muestra un uso del 97 % y una temperatura de 96 °C, con estado del sistema degradado. Hipótesis: el uso elevado y la temperatura alta pueden estar contribuyendo al estado degradado, pero la evidencia no confirma una causa directa; podrían existir otros factores (GPU, red, carga de trabajo) que no se pueden evaluar con los datos disponibles. Incertidumbre: no se dispone de métricas de GPU ni de latencia de red, por lo que no se puede determinar su impacto; tampoco se puede afirmar que la temperatura alcanzará el límite crítico sin monitoreo continuo. Validación=PASS.",
+    "metadata_json": "{\"decision\": \"escalar_y_diagnosticar\", \"priority\": \"high\", \"route\": \"cpu\"}",
+    "created_at_utc": "2026-11-02T18:05:04.209560+00:00"
+  },
+  {
+    "id": 3,
+    "session_id": "INC-2026-001",
+    "kind": "case_turn",
+    "content": "Ruta general; prioridad medium; decisión diagnosticar_antes_de_cambiar. Resumen: Observación: la telemetría muestra un uso de CPU del 91 %, temperatura de 89 °C, uso de RAM del 69 %, uso de almacenamiento del 63 % y estado del sistema \"en observación\". Los valores de GPU y latencia de red son N/A, por lo que no se puede evaluar su impacto. Hipótesis: el elevado uso y temperatura de la CPU podrían estar contribuyendo al estado de observación y a una posible degradación del rendimiento, aunque la evidencia no confirma una causa directa. Incertidumbre: no se dispone de métricas de GPU ni de red; tampoco se puede determinar si la temperatura alcanzará un nivel crítico sin monitoreo continuo, aunque está por debajo del límite máximo especificado para este modelo (105 °C). Validación=PASS.",
+    "metadata_json": "{\"decision\": \"diagnosticar_antes_de_cambiar\", \"priority\": \"medium\", \"route\": \"general\"}",
+    "created_at_utc": "2026-11-02T18:05:07.184987+00:00"
+  }
+]

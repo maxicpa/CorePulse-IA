@@ -1,0 +1,475 @@
+{
+  "scenario_id": "sensor_ausente_adaptativo",
+  "description": "El agente debe cambiar a verificación cuando la CPU está alta pero la temperatura no es verificable.",
+  "framework": "langgraph",
+  "provider": "mock",
+  "session_id": "INC-2026-NA",
+  "turn_count": 1,
+  "runs": [
+    {
+      "schema_version": "2.1",
+      "generated_at_utc": "2026-11-04T03:48:51.078702+00:00",
+      "agent": {
+        "name": "CorePulse-IA Agent",
+        "framework": "langgraph",
+        "session_id": "INC-2026-NA",
+        "orchestration_path": [
+          "intake",
+          "memory_recall",
+          "planning",
+          "consult_telemetry",
+          "consult_knowledge",
+          "reason_conditions",
+          "verification_review",
+          "llm_interpretation",
+          "memory_persist",
+          "finalize"
+        ],
+        "langgraph_branch": "verification_required"
+      },
+      "goal": "Analiza la CPU y decide el siguiente paso sin inventar la temperatura.",
+      "plan": {
+        "goal": "Analiza la CPU y decide el siguiente paso sin inventar la temperatura.",
+        "route": "cpu",
+        "priority": "verification_required",
+        "adaptive_reason": "CPU alta sin temperatura verificable: no inferir estado térmico.",
+        "steps": [
+          {
+            "step_id": "01",
+            "tool": "memory_recall",
+            "purpose": "Recuperar contexto previo y continuidad de la tarea.",
+            "required": true,
+            "status": "done"
+          },
+          {
+            "step_id": "02",
+            "tool": "consult_telemetry",
+            "purpose": "Consultar telemetría verificada sin inferir sensores.",
+            "required": true,
+            "status": "done"
+          },
+          {
+            "step_id": "03",
+            "tool": "consult_knowledge",
+            "purpose": "Recuperar conocimiento RAG pertinente al dominio.",
+            "required": true,
+            "status": "done"
+          },
+          {
+            "step_id": "04",
+            "tool": "reason_conditions",
+            "purpose": "Evaluar condiciones y decidir prioridad/adaptación.",
+            "required": true,
+            "status": "done"
+          },
+          {
+            "step_id": "04b",
+            "tool": "request_verification",
+            "purpose": "Solicitar/verificar la métrica ausente antes de afirmar estado térmico.",
+            "required": true,
+            "status": "done"
+          },
+          {
+            "step_id": "05",
+            "tool": "llm_interpretation",
+            "purpose": "Generar interpretación controlada y validarla.",
+            "required": true,
+            "status": "done"
+          },
+          {
+            "step_id": "07",
+            "tool": "memory_persist",
+            "purpose": "Persistir un resumen para continuidad futura.",
+            "required": true,
+            "status": "done"
+          }
+        ]
+      },
+      "memory_context": {
+        "short_term": [],
+        "long_term": []
+      },
+      "decision": {
+        "priority": "verification_required",
+        "decision": "verificar_sensor_antes_de_concluir",
+        "reason": "CPU alta sin temperatura verificable: no inferir estado térmico."
+      },
+      "tool_trace": [
+        {
+          "tool": "memory_recall",
+          "success": true,
+          "output": {
+            "short_term_count": 0,
+            "long_term_count": 0,
+            "memory_ids": []
+          },
+          "error": null
+        },
+        {
+          "tool": "consult_telemetry",
+          "success": true,
+          "output": {
+            "measured_data": {
+              "cpu_usage": "96 %",
+              "cpu_temperature": "N/A",
+              "gpu_usage": "N/A",
+              "gpu_temperature": "N/A",
+              "ram_usage": "72 %",
+              "storage_usage": "N/A",
+              "network_latency_ms": "N/A",
+              "system_status": "N/A"
+            },
+            "hardware_context": {
+              "cpu_vendor": "AMD",
+              "cpu_model": "AMD Ryzen 7 5800H"
+            }
+          },
+          "error": null
+        },
+        {
+          "tool": "consult_knowledge",
+          "success": true,
+          "output": {
+            "sources": [
+              {
+                "chunk_id": "EXT-AMD-RYZEN-5800H",
+                "topic": "cpu",
+                "type": "external",
+                "title": "AMD Ryzen 7 5800H: especificación térmica oficial",
+                "source": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-7-5800h.html"
+              },
+              {
+                "chunk_id": "EXT-AMD-PROCESSOR-SPECS",
+                "topic": "cpu",
+                "type": "external",
+                "title": "AMD: Tjmax depende del modelo de procesador",
+                "source": "https://www.amd.com/en/products/specifications/processors.html"
+              },
+              {
+                "chunk_id": "INT-CPU-DIAG",
+                "topic": "cpu",
+                "type": "internal",
+                "title": "Criterio interno de diagnóstico de CPU",
+                "source": "core/diagnostic_summary.py"
+              },
+              {
+                "chunk_id": "INT-REAL-OR-NA",
+                "topic": "general",
+                "type": "internal",
+                "title": "Política REAL_OR_NA de CorePulse",
+                "source": "core/telemetry.py"
+              }
+            ],
+            "retrieval_trace": [
+              {
+                "source_id": "S1",
+                "chunk_id": "EXT-AMD-RYZEN-5800H",
+                "topic": "cpu",
+                "source_type": "external",
+                "score": 10.6,
+                "score_components": {
+                  "token_overlap": 2,
+                  "route_bonus": 4.0,
+                  "general_bonus": 0.0,
+                  "source_type_bonus": 0.1,
+                  "vendor_bonus": 3.0,
+                  "model_bonus": 1.5
+                },
+                "vendor_policy": "vendor_match",
+                "selection_reason": "ranked_vendor_match"
+              },
+              {
+                "source_id": "S2",
+                "chunk_id": "EXT-AMD-PROCESSOR-SPECS",
+                "topic": "cpu",
+                "source_type": "external",
+                "score": 9.6,
+                "score_components": {
+                  "token_overlap": 2,
+                  "route_bonus": 4.0,
+                  "general_bonus": 0.0,
+                  "source_type_bonus": 0.1,
+                  "vendor_bonus": 3.0,
+                  "model_bonus": 0.5
+                },
+                "vendor_policy": "vendor_match",
+                "selection_reason": "ranked_vendor_match"
+              },
+              {
+                "source_id": "S3",
+                "chunk_id": "INT-CPU-DIAG",
+                "topic": "cpu",
+                "source_type": "internal",
+                "score": 6.15,
+                "score_components": {
+                  "token_overlap": 2,
+                  "route_bonus": 4.0,
+                  "general_bonus": 0.0,
+                  "source_type_bonus": 0.15,
+                  "vendor_bonus": 0.0,
+                  "model_bonus": 0.0
+                },
+                "vendor_policy": "not_applicable",
+                "selection_reason": "ranked"
+              },
+              {
+                "source_id": "S4",
+                "chunk_id": "INT-REAL-OR-NA",
+                "topic": "general",
+                "source_type": "internal",
+                "score": 2.15,
+                "score_components": {
+                  "token_overlap": 1,
+                  "route_bonus": 0.0,
+                  "general_bonus": 1.0,
+                  "source_type_bonus": 0.15,
+                  "vendor_bonus": 0.0,
+                  "model_bonus": 0.0
+                },
+                "vendor_policy": "not_applicable",
+                "selection_reason": "ranked"
+              }
+            ]
+          },
+          "error": null
+        },
+        {
+          "tool": "reason_conditions",
+          "success": true,
+          "output": {
+            "priority": "verification_required",
+            "decision": "verificar_sensor_antes_de_concluir",
+            "reason": "CPU alta sin temperatura verificable: no inferir estado térmico."
+          },
+          "error": null
+        },
+        {
+          "tool": "request_verification",
+          "success": true,
+          "output": {
+            "decision": "mantener_N/A",
+            "reason": "sensor crítico no verificable"
+          },
+          "error": null
+        },
+        {
+          "tool": "memory_persist",
+          "success": true,
+          "output": {
+            "memory_id": 1,
+            "db": "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA\\.corepulse_agent\\memory.sqlite3"
+          },
+          "error": null
+        }
+      ],
+      "pipeline": {
+        "schema_version": "1.2",
+        "prompt_contract_version": "3.2",
+        "generated_at_utc": "2026-11-04T03:48:51.073699+00:00",
+        "query": "Analiza la CPU y decide el siguiente paso sin inventar la temperatura.",
+        "route": "cpu",
+        "conversation_context": [],
+        "telemetry_input": {
+          "cpu_vendor": "AMD",
+          "cpu_model": "AMD Ryzen 7 5800H",
+          "cpu_usage": 96,
+          "cpu_temperature": "N/A",
+          "ram_usage": 72
+        },
+        "hardware_context": {
+          "cpu_vendor": "AMD",
+          "cpu_model": "AMD Ryzen 7 5800H"
+        },
+        "measured_data": {
+          "cpu_usage": "96 %",
+          "cpu_temperature": "N/A",
+          "gpu_usage": "N/A",
+          "gpu_temperature": "N/A",
+          "ram_usage": "72 %",
+          "storage_usage": "N/A",
+          "network_latency_ms": "N/A",
+          "system_status": "N/A"
+        },
+        "retrieved_sources": [
+          {
+            "id": "S1",
+            "chunk_id": "EXT-AMD-RYZEN-5800H",
+            "type": "external",
+            "topic": "cpu",
+            "title": "AMD Ryzen 7 5800H: especificación térmica oficial",
+            "source": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-7-5800h.html"
+          },
+          {
+            "id": "S2",
+            "chunk_id": "EXT-AMD-PROCESSOR-SPECS",
+            "type": "external",
+            "topic": "cpu",
+            "title": "AMD: Tjmax depende del modelo de procesador",
+            "source": "https://www.amd.com/en/products/specifications/processors.html"
+          },
+          {
+            "id": "S3",
+            "chunk_id": "INT-CPU-DIAG",
+            "type": "internal",
+            "topic": "cpu",
+            "title": "Criterio interno de diagnóstico de CPU",
+            "source": "core/diagnostic_summary.py"
+          },
+          {
+            "id": "S4",
+            "chunk_id": "INT-REAL-OR-NA",
+            "type": "internal",
+            "topic": "general",
+            "title": "Política REAL_OR_NA de CorePulse",
+            "source": "core/telemetry.py"
+          }
+        ],
+        "retrieval_trace": [
+          {
+            "source_id": "S1",
+            "chunk_id": "EXT-AMD-RYZEN-5800H",
+            "topic": "cpu",
+            "source_type": "external",
+            "score": 10.6,
+            "score_components": {
+              "token_overlap": 2,
+              "route_bonus": 4.0,
+              "general_bonus": 0.0,
+              "source_type_bonus": 0.1,
+              "vendor_bonus": 3.0,
+              "model_bonus": 1.5
+            },
+            "vendor_policy": "vendor_match",
+            "selection_reason": "ranked_vendor_match"
+          },
+          {
+            "source_id": "S2",
+            "chunk_id": "EXT-AMD-PROCESSOR-SPECS",
+            "topic": "cpu",
+            "source_type": "external",
+            "score": 9.6,
+            "score_components": {
+              "token_overlap": 2,
+              "route_bonus": 4.0,
+              "general_bonus": 0.0,
+              "source_type_bonus": 0.1,
+              "vendor_bonus": 3.0,
+              "model_bonus": 0.5
+            },
+            "vendor_policy": "vendor_match",
+            "selection_reason": "ranked_vendor_match"
+          },
+          {
+            "source_id": "S3",
+            "chunk_id": "INT-CPU-DIAG",
+            "topic": "cpu",
+            "source_type": "internal",
+            "score": 6.15,
+            "score_components": {
+              "token_overlap": 2,
+              "route_bonus": 4.0,
+              "general_bonus": 0.0,
+              "source_type_bonus": 0.15,
+              "vendor_bonus": 0.0,
+              "model_bonus": 0.0
+            },
+            "vendor_policy": "not_applicable",
+            "selection_reason": "ranked"
+          },
+          {
+            "source_id": "S4",
+            "chunk_id": "INT-REAL-OR-NA",
+            "topic": "general",
+            "source_type": "internal",
+            "score": 2.15,
+            "score_components": {
+              "token_overlap": 1,
+              "route_bonus": 0.0,
+              "general_bonus": 1.0,
+              "source_type_bonus": 0.15,
+              "vendor_bonus": 0.0,
+              "model_bonus": 0.0
+            },
+            "vendor_policy": "not_applicable",
+            "selection_reason": "ranked"
+          }
+        ],
+        "provider": {
+          "name": "mock",
+          "model": "deterministic-test-provider",
+          "real_llm": false
+        },
+        "prompt_sha256": "84a27fd4c018c9757a255a27f0c7c8f918b81b2b93db0dee691a52d9569bd017",
+        "generation_attempts": 1,
+        "validation_attempts": [
+          {
+            "attempt": 1,
+            "valid": true,
+            "errors": [],
+            "warnings": []
+          }
+        ],
+        "response": {
+          "measured_data": {
+            "cpu_usage": "96 %",
+            "cpu_temperature": "N/A",
+            "gpu_usage": "N/A",
+            "gpu_temperature": "N/A",
+            "ram_usage": "72 %",
+            "storage_usage": "N/A",
+            "network_latency_ms": "N/A",
+            "system_status": "N/A"
+          },
+          "interpretation": "La interpretación requiere considerar únicamente los datos medidos y las fuentes recuperadas.",
+          "retrieved_information": [
+            "Se recuperó información técnica controlada [S1]."
+          ],
+          "recommendations": [
+            "Verificar condiciones de carga y refrigeración antes de aplicar cambios [S1]."
+          ],
+          "sources": [
+            {
+              "id": "S1",
+              "chunk_id": "EXT-AMD-RYZEN-5800H",
+              "type": "external",
+              "topic": "cpu",
+              "title": "AMD Ryzen 7 5800H: especificación térmica oficial",
+              "source": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-7-5800h.html"
+            },
+            {
+              "id": "S2",
+              "chunk_id": "EXT-AMD-PROCESSOR-SPECS",
+              "type": "external",
+              "topic": "cpu",
+              "title": "AMD: Tjmax depende del modelo de procesador",
+              "source": "https://www.amd.com/en/products/specifications/processors.html"
+            },
+            {
+              "id": "S3",
+              "chunk_id": "INT-CPU-DIAG",
+              "type": "internal",
+              "topic": "cpu",
+              "title": "Criterio interno de diagnóstico de CPU",
+              "source": "core/diagnostic_summary.py"
+            },
+            {
+              "id": "S4",
+              "chunk_id": "INT-REAL-OR-NA",
+              "type": "internal",
+              "topic": "general",
+              "title": "Política REAL_OR_NA de CorePulse",
+              "source": "core/telemetry.py"
+            }
+          ]
+        },
+        "validation": {
+          "valid": true,
+          "errors": [],
+          "warnings": []
+        }
+      },
+      "artifacts": [],
+      "run_sha256": "b644f5f644e78dde5c1161e4d52c5be5ce8cc53881b2569ef16901d44e0d10d6"
+    }
+  ]
+}

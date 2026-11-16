@@ -1,0 +1,39 @@
+[PASS] estructura_ep2: agente, memoria, planner, tools, LangGraph y escenario
+[PASS] framework_langgraph: dependencias declaradas
+[PASS] planificacion_adaptativa_high: priority=high
+[PASS] planificacion_adaptativa_na: priority=verification_required
+[PASS] flujo_multietapa: turns=3; valid=True
+[PASS] memoria_corto_plazo: events=2
+[PASS] memoria_largo_plazo: memories=1
+[PASS] decision_cambiante: escalar_y_diagnosticar
+[PASS] herramientas_consulta_razonamiento_escritura: consult_knowledge,consult_telemetry,memory_persist,memory_recall,reason_conditions,write_case_report
+[PASS] escritura_registro: C:\Users\maxim\AppData\Local\Temp\corepulse_ep2_caj0eoyo\reports\inc-2026-001_20261102T180323Z.md
+[PASS] real_or_na_ep2: temp=N/A; priority=verification_required
+Traceback (most recent call last):
+  File "C:\Users\maxim\AppData\Local\Programs\Python\Python312\Lib\shutil.py", line 633, in _rmtree_unsafe
+    os.unlink(fullname)
+PermissionError: [WinError 32] El proceso no tiene acceso al archivo porque est� siendo utilizado por otro proceso: 'C:\\Users\\maxim\\AppData\\Local\\Temp\\corepulse_ep2_caj0eoyo\\memory.sqlite3'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\maxim\Documents\Proyectos\CorePulse-IA_EP1             INGENIER�A DE SOLUCIONES CON INTELIGENCIA ARTIFICIAL\tools\isy0101_ep2_self_check.py", line 119, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "C:\Users\maxim\Documents\Proyectos\CorePulse-IA_EP1             INGENIER�A DE SOLUCIONES CON INTELIGENCIA ARTIFICIAL\tools\isy0101_ep2_self_check.py", line 60, in main
+    with tempfile.TemporaryDirectory(prefix="corepulse_ep2_") as tmp:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\maxim\AppData\Local\Programs\Python\Python312\Lib\tempfile.py", line 950, in __exit__
+    self.cleanup()
+  File "C:\Users\maxim\AppData\Local\Programs\Python\Python312\Lib\tempfile.py", line 954, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+  File "C:\Users\maxim\AppData\Local\Programs\Python\Python312\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+  File "C:\Users\maxim\AppData\Local\Programs\Python\Python312\Lib\shutil.py", line 781, in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\maxim\AppData\Local\Programs\Python\Python312\Lib\shutil.py", line 635, in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+  File "C:\Users\maxim\AppData\Local\Programs\Python\Python312\Lib\tempfile.py", line 909, in onexc
+    _os.unlink(path)
+PermissionError: [WinError 32] El proceso no tiene acceso al archivo porque est� siendo utilizado por otro proceso: 'C:\\Users\\maxim\\AppData\\Local\\Temp\\corepulse_ep2_caj0eoyo\\memory.sqlite3'

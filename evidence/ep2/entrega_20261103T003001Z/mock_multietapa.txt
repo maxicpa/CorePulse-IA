@@ -1,0 +1,44 @@
+CorePulse-IA | langgraph | mock
+Caso: Caso organizacional simulado: mesa de ayuda recibe un equipo lento, cambia la condición térmica y solicita registro final.
+
+Turno 1/3 | Ruta: general | Prioridad: normal
+  Decisión: Continuar monitoreo
+  Motivo: No se detectan umbrales que requieran escalamiento automático.
+  Datos: CPU: 88 % | Temperatura CPU: 82 °C | RAM: 68 % | Disco: 63 % | Sistema: degradado
+  Memoria recuperada: 0 eventos recientes; 0 recuerdos persistentes.
+  Herramientas: memory_recall -> consult_telemetry -> consult_knowledge -> reason_conditions ->
+    memory_persist
+  Interpretación: La interpretación requiere considerar únicamente los datos medidos y las fuentes
+    recuperadas.
+  - Verificar condiciones de carga y refrigeración antes de aplicar cambios [S1].
+  Fuentes RAG: 4 | Validación: PASS
+
+Turno 2/3 | Ruta: cpu | Prioridad: alta
+  Decisión: Escalar el caso y diagnosticar
+  Motivo: Temperatura crítica/alta detectada: escalar revisión y priorizar refrigeración. Se
+    incorporó memoria recuperada de turnos previos.
+  Datos: CPU: 97 % | Temperatura CPU: 96 °C | RAM: 70 % | Disco: 63 % | Sistema: degradado
+  Memoria recuperada: 2 eventos recientes; 1 recuerdos persistentes.
+  Herramientas: memory_recall -> consult_telemetry -> consult_knowledge -> reason_conditions ->
+    escalate_case -> memory_persist
+  Interpretación: La interpretación requiere considerar únicamente los datos medidos y las fuentes
+    recuperadas.
+  - Verificar condiciones de carga y refrigeración antes de aplicar cambios [S1].
+  Fuentes RAG: 4 | Validación: PASS
+
+Turno 3/3 | Ruta: general | Prioridad: media
+  Decisión: Diagnosticar antes de aplicar cambios
+  Motivo: Uso elevado detectado: profundizar diagnóstico antes de concluir. Se incorporó memoria
+    recuperada de turnos previos.
+  Datos: CPU: 91 % | Temperatura CPU: 89 °C | RAM: 69 % | Disco: 63 % | Sistema: en observación
+  Memoria recuperada: 4 eventos recientes; 2 recuerdos persistentes.
+  Herramientas: memory_recall -> consult_telemetry -> consult_knowledge -> reason_conditions ->
+    write_case_report -> memory_persist
+  Interpretación: La interpretación requiere considerar únicamente los datos medidos y las fuentes
+    recuperadas.
+  - Verificar condiciones de carga y refrigeración antes de aplicar cambios [S1].
+  Fuentes RAG: 4 | Validación: PASS
+  Informe: C:\Users\maxim\Documents\Proyectos\CorePulse-IA_EP1             INGENIERÍA DE SOLUCIONES CON INTELIGENCIA ARTIFICIAL\evidence\ep2\entrega_20261103T003001Z\mock_multietapa\reports\inc-2026-001_20261103T003009Z.md
+
+Resultado: 3/3 turnos con validación correcta.
+Evidencia completa: C:\Users\maxim\Documents\Proyectos\CorePulse-IA_EP1             INGENIERÍA DE SOLUCIONES CON INTELIGENCIA ARTIFICIAL\evidence\ep2\entrega_20261103T003001Z\mock_multietapa.json

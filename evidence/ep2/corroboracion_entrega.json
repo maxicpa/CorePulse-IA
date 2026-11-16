@@ -1,0 +1,56 @@
+{
+  "all_passed": true,
+  "tests_passed": 58,
+  "providers": [
+    "mock",
+    "groq"
+  ],
+  "cases": [
+    {
+      "file": "mock_multietapa.json",
+      "turns": 3,
+      "bytes": 58523
+    },
+    {
+      "file": "mock_na.json",
+      "turns": 1,
+      "bytes": 17358
+    },
+    {
+      "file": "mock_memoria_inicio.json",
+      "turns": 1,
+      "bytes": 16929
+    },
+    {
+      "file": "mock_memoria_retomar.json",
+      "turns": 1,
+      "bytes": 20294
+    },
+    {
+      "file": "groq_multietapa.json",
+      "turns": 3,
+      "bytes": 65392
+    },
+    {
+      "file": "groq_na.json",
+      "turns": 1,
+      "bytes": 19154
+    },
+    {
+      "file": "groq_memoria_inicio.json",
+      "turns": 1,
+      "bytes": 18125
+    },
+    {
+      "file": "groq_memoria_retomar.json",
+      "turns": 1,
+      "bytes": 21874
+    }
+  ],
+  "turns": 12,
+  "pdf_pages": 5,
+  "pptx_slides": 12,
+  "semantic_retrieval": true,
+  "validation_directory": "evidence\\ep2\\entrega_20261114T025819Z",
+  "scope": "Evidencias y estructura de archivos; revisión visual y ensayo oral son comprobaciones adicionales."
+}

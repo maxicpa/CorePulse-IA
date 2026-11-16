@@ -1,0 +1,70 @@
+CorePulse-IA | langgraph | groq
+Caso: Caso organizacional simulado: mesa de ayuda recibe un equipo lento, cambia la condición térmica y solicita registro final.
+
+Turno 1/3 | Ruta: general | Prioridad: normal
+  Decisión: Continuar monitoreo
+  Motivo: No se detectan umbrales que requieran escalamiento automático.
+  Datos: CPU: 88 % | Temperatura CPU: 82 °C | RAM: 68 % | Disco: 63 % | Sistema: degradado
+  Memoria recuperada: 0 eventos recientes; 0 recuerdos persistentes.
+  Herramientas: memory_recall -> consult_telemetry -> consult_knowledge -> reason_conditions ->
+    memory_persist
+  Interpretación: Observación: el uso de CPU está al 88 % y la temperatura de la CPU es 82 °C; la
+    RAM está al 68 % y el almacenamiento al 63 %; el estado del sistema se reporta como degradado.
+    Hipótesis: la alta carga de CPU es una causa probable de la lentitud percibida, mientras que la
+    temperatura, aunque elevada, está por debajo del límite máximo especificado para el Ryzen 7
+    5800H (105 °C) y no parece ser un factor limitante…
+  - Reducir la carga de CPU cerrando aplicaciones o procesos innecesarios y, si es posible, limitar
+    la frecuencia de trabajo mediante ajustes de perfil de energía; acción segura y reversible [S1].
+  - Verificar la ventilación y limpiar el disipador o aplicar pasta térmica nueva para asegurar que
+    la temperatura de 82 °C no aumente bajo carga sostenida [S2].
+  - Monitorear nuevamente la telemetría después de aplicar los cambios para confirmar si el uso de
+    CPU disminuye y el estado del sistema mejora; acción de observación sin impacto directo [S3].
+  Fuentes RAG: 4 | Validación: PASS
+
+Turno 2/3 | Ruta: cpu | Prioridad: alta
+  Decisión: Escalar el caso y diagnosticar
+  Motivo: Temperatura crítica/alta detectada: escalar revisión y priorizar refrigeración. Se
+    incorporó memoria recuperada de turnos previos.
+  Datos: CPU: 97 % | Temperatura CPU: 96 °C | RAM: 70 % | Disco: 63 % | Sistema: degradado
+  Memoria recuperada: 2 eventos recientes; 1 recuerdos persistentes.
+  Herramientas: memory_recall -> consult_telemetry -> consult_knowledge -> reason_conditions ->
+    escalate_case -> memory_persist
+  Interpretación: Observación: la CPU muestra un uso del 97 % y una temperatura de 96 °C; la RAM
+    está al 70 % y el almacenamiento al 63 %; el estado del sistema se reporta como degradado.
+    Hipótesis: el alto uso de CPU y la temperatura elevada pueden estar contribuyendo al deterioro
+    del rendimiento, aunque la temperatura está por debajo del límite máximo especificado para el
+    modelo (105 °C). Incertidumbre: no se dispone de datos de…
+  - Reducir temporalmente la carga de trabajo de la CPU (por ejemplo, cerrar aplicaciones
+    intensivas) y monitorizar si la temperatura disminuye; acción segura y reversible [S3].
+  - Verificar el funcionamiento del sistema de refrigeración (ventiladores, disipador) y, de ser
+    necesario, limpiar polvo o mejorar la ventilación del chasis; acción preventiva basada en el
+    límite térmico del procesador…
+  - Continuar monitoreando los valores de CPU, RAM y almacenamiento; registrar cualquier aumento
+    adicional y, si la temperatura supera los 100 °C, considerar aplicar throttling o buscar
+    asistencia técnica [S3].
+  Fuentes RAG: 4 | Validación: PASS
+
+Turno 3/3 | Ruta: general | Prioridad: media
+  Decisión: Diagnosticar antes de aplicar cambios
+  Motivo: Uso elevado detectado: profundizar diagnóstico antes de concluir. Se incorporó memoria
+    recuperada de turnos previos.
+  Datos: CPU: 91 % | Temperatura CPU: 89 °C | RAM: 69 % | Disco: 63 % | Sistema: en observación
+  Memoria recuperada: 4 eventos recientes; 2 recuerdos persistentes.
+  Herramientas: memory_recall -> consult_telemetry -> consult_knowledge -> reason_conditions ->
+    write_case_report -> memory_persist
+  Interpretación: Observación: la CPU está al 91 % de uso y su temperatura es 89 °C; la RAM al 69 %
+    y el almacenamiento al 63 %. Hipótesis: el elevado uso de CPU y la temperatura cercana al límite
+    pueden estar contribuyendo al estado "en observación" y a la lentitud percibida, aunque la
+    temperatura está por debajo del Tjmax especificado para el Ryzen 7 5800H (105 °C).
+    Incertidumbre: no se dispone de datos de GPU, latencia de red ni…
+  - Mantener la carga de CPU por debajo del 80 % mediante cierre de aplicaciones no críticas o
+    ajuste de perfiles de energía; esta acción es segura y reversible [S2].
+  - Mejorar la disipación térmica (limpiar ventiladores, asegurar flujo de aire) para reducir la
+    temperatura actual; acción segura y reversible [S2].
+  - Continuar monitoreando los indicadores de GPU y latencia de red; si aparecen valores críticos,
+    reevaluar la causa raíz [S1].
+  Fuentes RAG: 4 | Validación: PASS
+  Informe: C:\Users\maxim\Documents\Proyectos\CorePulse-IA_EP1             INGENIERÍA DE SOLUCIONES CON INTELIGENCIA ARTIFICIAL\evidence\ep2\entrega_20261102T234725Z\groq_multietapa\reports\inc-2026-001_20261102T234755Z.md
+
+Resultado: 3/3 turnos con validación correcta.
+Evidencia completa: C:\Users\maxim\Documents\Proyectos\CorePulse-IA_EP1             INGENIERÍA DE SOLUCIONES CON INTELIGENCIA ARTIFICIAL\evidence\ep2\entrega_20261102T234725Z\groq_multietapa.json

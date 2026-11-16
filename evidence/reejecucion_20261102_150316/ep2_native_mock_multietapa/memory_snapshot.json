@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "session_id": "INC-2026-001",
+    "kind": "case_turn",
+    "content": "Ruta general; prioridad normal; decisión continuar_monitoreo. Resumen: La interpretación requiere considerar únicamente los datos medidos y las fuentes recuperadas. Validación=PASS.",
+    "metadata_json": "{\"decision\": \"continuar_monitoreo\", \"priority\": \"normal\", \"route\": \"general\"}",
+    "created_at_utc": "2026-11-02T18:04:44.207144+00:00"
+  },
+  {
+    "id": 2,
+    "session_id": "INC-2026-001",
+    "kind": "case_turn",
+    "content": "Ruta cpu; prioridad high; decisión escalar_y_diagnosticar. Resumen: La interpretación requiere considerar únicamente los datos medidos y las fuentes recuperadas. Validación=PASS.",
+    "metadata_json": "{\"decision\": \"escalar_y_diagnosticar\", \"priority\": \"high\", \"route\": \"cpu\"}",
+    "created_at_utc": "2026-11-02T18:04:44.218664+00:00"
+  },
+  {
+    "id": 3,
+    "session_id": "INC-2026-001",
+    "kind": "case_turn",
+    "content": "Ruta general; prioridad medium; decisión diagnosticar_antes_de_cambiar. Resumen: La interpretación requiere considerar únicamente los datos medidos y las fuentes recuperadas. Validación=PASS.",
+    "metadata_json": "{\"decision\": \"diagnosticar_antes_de_cambiar\", \"priority\": \"medium\", \"route\": \"general\"}",
+    "created_at_utc": "2026-11-02T18:04:44.229699+00:00"
+  }
+]

@@ -1,0 +1,13 @@
+[PASS] estructura_ep2: agente, memoria, planner, tools, LangGraph y escenario
+[PASS] framework_langgraph: dependencias declaradas
+[PASS] planificacion_adaptativa_high: priority=high
+[PASS] planificacion_adaptativa_na: priority=verification_required
+[PASS] flujo_multietapa: turns=3; valid=True
+[PASS] memoria_corto_plazo: events=2
+[PASS] memoria_largo_plazo: memories=1
+[PASS] decision_cambiante: escalar_y_diagnosticar
+[PASS] herramientas_consulta_razonamiento_escritura: consult_knowledge,consult_telemetry,memory_persist,memory_recall,reason_conditions,write_case_report
+[PASS] escritura_registro: C:\Users\maxim\AppData\Local\Temp\corepulse_ep2_8_5p9dyq\reports\inc-2026-001_20261102T180442Z.md
+[PASS] real_or_na_ep2: temp=N/A; priority=verification_required
+
+RESULTADO: PASS

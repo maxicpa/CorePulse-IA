@@ -1,0 +1,6 @@
+Primer proceso: se guardó el caso térmico y un antecedente distractor.
+Proceso nuevo: 0 eventos recientes; antecedente TALLER-SEM-01 recuperado.
+Palabras comunes: 0. Similitud coseno: 0.807.
+Temperatura actual N/A conservada; informe Markdown generado.
+PASS: embeddings reales locales y contexto incorporado al agente.
+Evidencia: C:\Users\maxim\Documents\Proyectos\CorePulse-IA\evidence\ep2\entrega_20261114T025819Z\semantic_retrieval.json

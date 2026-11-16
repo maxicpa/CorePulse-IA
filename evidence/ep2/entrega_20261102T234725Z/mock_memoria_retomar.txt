@@ -1,0 +1,19 @@
+CorePulse-IA | langgraph | mock
+Caso: Nueva ejecución del programa: recuperar el antecedente y reevaluar con temperatura no verificable.
+
+Turno 1/1 | Ruta: cpu | Prioridad: requiere verificación
+  Decisión: Verificar el sensor antes de concluir
+  Motivo: CPU alta sin temperatura verificable: no inferir estado térmico. Se incorporó memoria
+    recuperada de turnos previos.
+  Datos: CPU: 96 % | Temperatura CPU: N/A | RAM: 72 %
+  Memoria recuperada: 0 eventos recientes; 1 recuerdos persistentes.
+  Herramientas: memory_recall -> consult_telemetry -> consult_knowledge -> reason_conditions ->
+    request_verification -> write_case_report -> memory_persist
+  Interpretación: La interpretación requiere considerar únicamente los datos medidos y las fuentes
+    recuperadas.
+  - Verificar condiciones de carga y refrigeración antes de aplicar cambios [S1].
+  Fuentes RAG: 4 | Validación: PASS
+  Informe: C:\Users\maxim\Documents\Proyectos\CorePulse-IA_EP1             INGENIERÍA DE SOLUCIONES CON INTELIGENCIA ARTIFICIAL\evidence\ep2\entrega_20261102T234725Z\mock_memoria_retomar\reports\inc-memoria-ep2_20261102T234744Z.md
+
+Resultado: 1/1 turnos con validación correcta.
+Evidencia completa: C:\Users\maxim\Documents\Proyectos\CorePulse-IA_EP1             INGENIERÍA DE SOLUCIONES CON INTELIGENCIA ARTIFICIAL\evidence\ep2\entrega_20261102T234725Z\mock_memoria_retomar.json

@@ -1,0 +1,4 @@
+CorePulse-IA EP2 2.1.0
+Pauta completa: IE1 a IE10
+Python 3.12; memoria semantica FastEmbed 0.9.1; LangGraph 1.x
+Cierre: 2026-11-14

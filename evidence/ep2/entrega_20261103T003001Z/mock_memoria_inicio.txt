@@ -1,0 +1,17 @@
+CorePulse-IA | langgraph | mock
+Caso: Primera ejecución: registrar antecedente del equipo LAB-VALPO-17 en el caso persistente.
+
+Turno 1/1 | Ruta: cpu | Prioridad: normal
+  Decisión: Continuar monitoreo
+  Motivo: No se detectan umbrales que requieran escalamiento automático.
+  Datos: CPU: 30 % | Temperatura CPU: 55 °C | RAM: 50 %
+  Memoria recuperada: 0 eventos recientes; 0 recuerdos persistentes.
+  Herramientas: memory_recall -> consult_telemetry -> consult_knowledge -> reason_conditions ->
+    memory_persist
+  Interpretación: La interpretación requiere considerar únicamente los datos medidos y las fuentes
+    recuperadas.
+  - Verificar condiciones de carga y refrigeración antes de aplicar cambios [S1].
+  Fuentes RAG: 4 | Validación: PASS
+
+Resultado: 1/1 turnos con validación correcta.
+Evidencia completa: C:\Users\maxim\Documents\Proyectos\CorePulse-IA_EP1             INGENIERÍA DE SOLUCIONES CON INTELIGENCIA ARTIFICIAL\evidence\ep2\entrega_20261103T003001Z\mock_memoria_inicio.json

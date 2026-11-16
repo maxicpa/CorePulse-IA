@@ -1,0 +1,220 @@
+[
+  {
+    "name": "pytest_final",
+    "command": [
+      "C:\\Users\\maxim\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "-m",
+      "pytest",
+      "-q",
+      "--junitxml",
+      "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA_EP1             INGENIERÍA DE SOLUCIONES CON INTELIGENCIA ARTIFICIAL\\evidence\\reejecucion_20261102_150316\\pytest_final.xml"
+    ],
+    "exit_code": 0,
+    "seconds": 5.0,
+    "log": "pytest_final_console.txt"
+  },
+  {
+    "name": "self_check_ep1_final",
+    "command": [
+      "C:\\Users\\maxim\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA_EP1             INGENIERÍA DE SOLUCIONES CON INTELIGENCIA ARTIFICIAL\\tools\\isy0101_self_check.py"
+    ],
+    "exit_code": 0,
+    "seconds": 0.58,
+    "log": "self_check_ep1_final_console.txt"
+  },
+  {
+    "name": "self_check_ep2_final",
+    "command": [
+      "C:\\Users\\maxim\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA_EP1             INGENIERÍA DE SOLUCIONES CON INTELIGENCIA ARTIFICIAL\\tools\\isy0101_ep2_self_check.py"
+    ],
+    "exit_code": 0,
+    "seconds": 0.64,
+    "log": "self_check_ep2_final_console.txt"
+  },
+  {
+    "name": "ep1_mock_cpu",
+    "command": [
+      "C:\\Users\\maxim\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "tools/corepulse_ai_cli.py",
+      "--provider",
+      "mock",
+      "--query",
+      "Analiza el uso y la temperatura de CPU.",
+      "--telemetry",
+      "examples/corepulse_ai/telemetry_cpu_hot.json"
+    ],
+    "exit_code": 0,
+    "seconds": 0.58,
+    "log": "ep1_mock_cpu_console.txt"
+  },
+  {
+    "name": "ep2_native_mock_multietapa",
+    "command": [
+      "C:\\Users\\maxim\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "tools/corepulse_agent_cli.py",
+      "--framework",
+      "native",
+      "--provider",
+      "mock",
+      "--scenario",
+      "examples/agent/scenario_incidente_multietapa.json",
+      "--memory-db",
+      "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA_EP1             INGENIERÍA DE SOLUCIONES CON INTELIGENCIA ARTIFICIAL\\evidence\\reejecucion_20261102_150316\\ep2_native_mock_multietapa\\memory.sqlite3",
+      "--output-dir",
+      "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA_EP1             INGENIERÍA DE SOLUCIONES CON INTELIGENCIA ARTIFICIAL\\evidence\\reejecucion_20261102_150316\\ep2_native_mock_multietapa\\reports",
+      "--evidence",
+      "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA_EP1             INGENIERÍA DE SOLUCIONES CON INTELIGENCIA ARTIFICIAL\\evidence\\reejecucion_20261102_150316\\ep2_native_mock_multietapa.json"
+    ],
+    "exit_code": 0,
+    "seconds": 0.73,
+    "log": "ep2_native_mock_multietapa_console.txt"
+  },
+  {
+    "name": "ep2_native_mock_na",
+    "command": [
+      "C:\\Users\\maxim\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "tools/corepulse_agent_cli.py",
+      "--framework",
+      "native",
+      "--provider",
+      "mock",
+      "--scenario",
+      "examples/agent/scenario_sensor_na.json",
+      "--memory-db",
+      "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA_EP1             INGENIERÍA DE SOLUCIONES CON INTELIGENCIA ARTIFICIAL\\evidence\\reejecucion_20261102_150316\\ep2_native_mock_na\\memory.sqlite3",
+      "--output-dir",
+      "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA_EP1             INGENIERÍA DE SOLUCIONES CON INTELIGENCIA ARTIFICIAL\\evidence\\reejecucion_20261102_150316\\ep2_native_mock_na\\reports",
+      "--evidence",
+      "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA_EP1             INGENIERÍA DE SOLUCIONES CON INTELIGENCIA ARTIFICIAL\\evidence\\reejecucion_20261102_150316\\ep2_native_mock_na.json"
+    ],
+    "exit_code": 0,
+    "seconds": 0.61,
+    "log": "ep2_native_mock_na_console.txt"
+  },
+  {
+    "name": "ep2_langgraph_mock_multietapa",
+    "command": [
+      "C:\\Users\\maxim\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "tools/corepulse_agent_cli.py",
+      "--framework",
+      "langgraph",
+      "--provider",
+      "mock",
+      "--scenario",
+      "examples/agent/scenario_incidente_multietapa.json",
+      "--memory-db",
+      "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA_EP1             INGENIERÍA DE SOLUCIONES CON INTELIGENCIA ARTIFICIAL\\evidence\\reejecucion_20261102_150316\\ep2_langgraph_mock_multietapa\\memory.sqlite3",
+      "--output-dir",
+      "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA_EP1             INGENIERÍA DE SOLUCIONES CON INTELIGENCIA ARTIFICIAL\\evidence\\reejecucion_20261102_150316\\ep2_langgraph_mock_multietapa\\reports",
+      "--evidence",
+      "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA_EP1             INGENIERÍA DE SOLUCIONES CON INTELIGENCIA ARTIFICIAL\\evidence\\reejecucion_20261102_150316\\ep2_langgraph_mock_multietapa.json"
+    ],
+    "exit_code": 0,
+    "seconds": 4.86,
+    "log": "ep2_langgraph_mock_multietapa_console.txt"
+  },
+  {
+    "name": "ep2_langgraph_mock_na",
+    "command": [
+      "C:\\Users\\maxim\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "tools/corepulse_agent_cli.py",
+      "--framework",
+      "langgraph",
+      "--provider",
+      "mock",
+      "--scenario",
+      "examples/agent/scenario_sensor_na.json",
+      "--memory-db",
+      "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA_EP1             INGENIERÍA DE SOLUCIONES CON INTELIGENCIA ARTIFICIAL\\evidence\\reejecucion_20261102_150316\\ep2_langgraph_mock_na\\memory.sqlite3",
+      "--output-dir",
+      "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA_EP1             INGENIERÍA DE SOLUCIONES CON INTELIGENCIA ARTIFICIAL\\evidence\\reejecucion_20261102_150316\\ep2_langgraph_mock_na\\reports",
+      "--evidence",
+      "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA_EP1             INGENIERÍA DE SOLUCIONES CON INTELIGENCIA ARTIFICIAL\\evidence\\reejecucion_20261102_150316\\ep2_langgraph_mock_na.json"
+    ],
+    "exit_code": 0,
+    "seconds": 4.5,
+    "log": "ep2_langgraph_mock_na_console.txt"
+  },
+  {
+    "name": "ep2_langgraph_groq_multietapa",
+    "command": [
+      "C:\\Users\\maxim\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "tools/corepulse_agent_cli.py",
+      "--framework",
+      "langgraph",
+      "--provider",
+      "groq",
+      "--scenario",
+      "examples/agent/scenario_incidente_multietapa.json",
+      "--memory-db",
+      "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA_EP1             INGENIERÍA DE SOLUCIONES CON INTELIGENCIA ARTIFICIAL\\evidence\\reejecucion_20261102_150316\\ep2_langgraph_groq_multietapa\\memory.sqlite3",
+      "--output-dir",
+      "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA_EP1             INGENIERÍA DE SOLUCIONES CON INTELIGENCIA ARTIFICIAL\\evidence\\reejecucion_20261102_150316\\ep2_langgraph_groq_multietapa\\reports",
+      "--evidence",
+      "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA_EP1             INGENIERÍA DE SOLUCIONES CON INTELIGENCIA ARTIFICIAL\\evidence\\reejecucion_20261102_150316\\ep2_langgraph_groq_multietapa.json"
+    ],
+    "exit_code": 0,
+    "seconds": 13.16,
+    "log": "ep2_langgraph_groq_multietapa_console.txt"
+  },
+  {
+    "name": "ep2_langgraph_groq_na",
+    "command": [
+      "C:\\Users\\maxim\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "tools/corepulse_agent_cli.py",
+      "--framework",
+      "langgraph",
+      "--provider",
+      "groq",
+      "--scenario",
+      "examples/agent/scenario_sensor_na.json",
+      "--memory-db",
+      "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA_EP1             INGENIERÍA DE SOLUCIONES CON INTELIGENCIA ARTIFICIAL\\evidence\\reejecucion_20261102_150316\\ep2_langgraph_groq_na\\memory.sqlite3",
+      "--output-dir",
+      "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA_EP1             INGENIERÍA DE SOLUCIONES CON INTELIGENCIA ARTIFICIAL\\evidence\\reejecucion_20261102_150316\\ep2_langgraph_groq_na\\reports",
+      "--evidence",
+      "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA_EP1             INGENIERÍA DE SOLUCIONES CON INTELIGENCIA ARTIFICIAL\\evidence\\reejecucion_20261102_150316\\ep2_langgraph_groq_na.json"
+    ],
+    "exit_code": 0,
+    "seconds": 16.12,
+    "log": "ep2_langgraph_groq_na_console.txt"
+  },
+  {
+    "name": "ep1_groq_cpu",
+    "command": [
+      "C:\\Users\\maxim\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "tools/corepulse_ai_cli.py",
+      "--provider",
+      "groq",
+      "--query",
+      "Analiza el uso y la temperatura de CPU porque el PC está funcionando lento.",
+      "--telemetry",
+      "examples/corepulse_ai/telemetry_cpu_hot.json",
+      "--evidence",
+      "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA_EP1             INGENIERÍA DE SOLUCIONES CON INTELIGENCIA ARTIFICIAL\\evidence\\reejecucion_20261102_150316\\ep1_groq_cpu.json"
+    ],
+    "exit_code": 0,
+    "seconds": 19.02,
+    "log": "ep1_groq_cpu_console.txt"
+  },
+  {
+    "name": "ep1_groq_na",
+    "command": [
+      "C:\\Users\\maxim\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "tools/corepulse_ai_cli.py",
+      "--provider",
+      "groq",
+      "--query",
+      "Analiza el uso de CPU. Si no existe temperatura real, no la inventes.",
+      "--telemetry",
+      "examples/corepulse_ai/telemetry_cpu_na.json",
+      "--evidence",
+      "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA_EP1             INGENIERÍA DE SOLUCIONES CON INTELIGENCIA ARTIFICIAL\\evidence\\reejecucion_20261102_150316\\ep1_groq_na.json"
+    ],
+    "exit_code": 0,
+    "seconds": 21.36,
+    "log": "ep1_groq_na_console.txt"
+  }
+]

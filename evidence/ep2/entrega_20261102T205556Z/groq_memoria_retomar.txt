@@ -1,0 +1,25 @@
+CorePulse-IA | langgraph | groq
+Caso: Nueva ejecución del programa: recuperar el antecedente y reevaluar con temperatura no verificable.
+
+Turno 1/1 | Ruta: cpu | Prioridad: requiere verificación
+  Decisión: Verificar el sensor antes de concluir
+  Motivo: CPU alta sin temperatura verificable: no inferir estado térmico. Se incorporó memoria
+    recuperada de turnos previos.
+  Datos: CPU: 96 % | Temperatura CPU: N/A | RAM: 72 %
+  Memoria recuperada: 0 eventos recientes; 1 recuerdos persistentes.
+  Herramientas: memory_recall -> consult_telemetry -> consult_knowledge -> reason_conditions ->
+    request_verification -> write_case_report -> memory_persist
+  Interpretación: Observación: el uso de CPU es 96 % y el uso de RAM es 72 %; la temperatura de la
+    CPU no está disponible (N/A), por lo que no se puede evaluar el estado térmico. Hipótesis: el
+    alto uso de CPU podría estar relacionado con la lentitud al abrir aplicaciones reportada para el
+    equipo LAB-VALPO-17 en antecedentes. Incertidumbre: sin datos de temperatura ni de carga de
+    procesos específicos, no se puede confirmar una causa…
+  - Monitorear el uso de CPU y, si persiste el 96 % bajo carga, revisar procesos en ejecución y
+    optimizar aplicaciones para reducir carga [S3].
+  - Verificar la lectura del sensor de temperatura o reinstalar controladores para obtener datos de
+    temperatura y poder evaluar riesgos térmicos [S4].
+  Fuentes RAG: 4 | Validación: PASS
+  Informe: C:\Users\maxim\Documents\Proyectos\CorePulse-IA_EP1             INGENIERÍA DE SOLUCIONES CON INTELIGENCIA ARTIFICIAL\evidence\ep2\entrega_20261102T205556Z\groq_memoria_retomar\reports\inc-memoria-ep2_20261102T205821Z.md
+
+Resultado: 1/1 turnos con validación correcta.
+Evidencia completa: C:\Users\maxim\Documents\Proyectos\CorePulse-IA_EP1             INGENIERÍA DE SOLUCIONES CON INTELIGENCIA ARTIFICIAL\evidence\ep2\entrega_20261102T205556Z\groq_memoria_retomar.json

@@ -1,0 +1,57 @@
+[
+  {
+    "name": "estructura_ep2",
+    "status": "PASS",
+    "detail": "agente, memoria, planner, tools, LangGraph y escenario"
+  },
+  {
+    "name": "framework_langgraph",
+    "status": "PASS",
+    "detail": "dependencias declaradas"
+  },
+  {
+    "name": "planificacion_adaptativa_high",
+    "status": "PASS",
+    "detail": "priority=high"
+  },
+  {
+    "name": "planificacion_adaptativa_na",
+    "status": "PASS",
+    "detail": "priority=verification_required"
+  },
+  {
+    "name": "flujo_multietapa",
+    "status": "PASS",
+    "detail": "turns=3; valid=True"
+  },
+  {
+    "name": "memoria_corto_plazo",
+    "status": "PASS",
+    "detail": "events=2"
+  },
+  {
+    "name": "memoria_largo_plazo",
+    "status": "PASS",
+    "detail": "memories=1"
+  },
+  {
+    "name": "decision_cambiante",
+    "status": "PASS",
+    "detail": "escalar_y_diagnosticar"
+  },
+  {
+    "name": "herramientas_consulta_razonamiento_escritura",
+    "status": "PASS",
+    "detail": "consult_knowledge,consult_telemetry,memory_persist,memory_recall,reason_conditions,write_case_report"
+  },
+  {
+    "name": "escritura_registro",
+    "status": "PASS",
+    "detail": "C:\\Users\\maxim\\AppData\\Local\\Temp\\corepulse_ep2_8_5p9dyq\\reports\\inc-2026-001_20261102T180442Z.md"
+  },
+  {
+    "name": "real_or_na_ep2",
+    "status": "PASS",
+    "detail": "temp=N/A; priority=verification_required"
+  }
+]

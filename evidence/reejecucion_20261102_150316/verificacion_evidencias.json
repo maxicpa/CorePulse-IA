@@ -1,0 +1,48 @@
+[
+  {
+    "evidence": "ep2_langgraph_groq_multietapa.json",
+    "valid": true,
+    "turns": 3,
+    "memory_records": 3
+  },
+  {
+    "evidence": "ep2_langgraph_groq_na.json",
+    "valid": true,
+    "turns": 1,
+    "memory_records": 1
+  },
+  {
+    "evidence": "ep2_langgraph_mock_multietapa.json",
+    "valid": true,
+    "turns": 3,
+    "memory_records": 3
+  },
+  {
+    "evidence": "ep2_langgraph_mock_na.json",
+    "valid": true,
+    "turns": 1,
+    "memory_records": 1
+  },
+  {
+    "evidence": "ep2_native_mock_multietapa.json",
+    "valid": true,
+    "turns": 3,
+    "memory_records": 3
+  },
+  {
+    "evidence": "ep2_native_mock_na.json",
+    "valid": true,
+    "turns": 1,
+    "memory_records": 1
+  },
+  {
+    "evidence": "ep1_groq_cpu.json",
+    "valid": true,
+    "generation_attempts": 1
+  },
+  {
+    "evidence": "ep1_groq_na.json",
+    "valid": true,
+    "generation_attempts": 1
+  }
+]

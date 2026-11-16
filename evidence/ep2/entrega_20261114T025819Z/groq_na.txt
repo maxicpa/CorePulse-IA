@@ -1,0 +1,25 @@
+CorePulse-IA | langgraph | groq
+Caso: El agente debe cambiar a verificación cuando la CPU está alta pero la temperatura no es verificable.
+
+Turno 1/1 | Ruta: cpu | Prioridad: requiere verificación
+  Decisión: Verificar el sensor antes de concluir
+  Motivo: CPU alta sin temperatura verificable: no inferir estado térmico.
+  Datos: CPU: 96 % | Temperatura CPU: N/A | RAM: 72 %
+  Memoria recuperada: 0 eventos recientes; 0 antecedentes persistentes.
+  Herramientas: memory_recall -> consult_telemetry -> consult_knowledge -> reason_conditions ->
+    request_verification -> memory_persist
+  Interpretación: El uso de CPU es del 96 %, lo que indica una carga muy alta. El uso de RAM es del
+    72 %, dentro de un rango moderado‑alto. La temperatura de la CPU no está disponible (N/A), por
+    lo que no se puede determinar si el procesador está operando dentro de límites seguros. Dado el
+    alto uso de CPU, es recomendable observar la temperatura cuando sea posible y considerar
+    acciones para reducir la carga o mejorar la…
+  - Monitorear la temperatura de la CPU tan pronto como el sensor esté disponible para comparar con
+    el Tjmax de 105 °C [S1][S2].
+  - Reducir la carga de trabajo actual (por ejemplo, cerrar aplicaciones intensivas) para disminuir
+    el uso de CPU del 96 % y potencialmente la generación de calor [S3].
+  - Verificar que el sistema de refrigeración (ventiladores, disipador) esté funcionando
+    correctamente y limpiar polvo si es necesario, acción reversible y segura [S3].
+  Fuentes RAG: 4 | Validación: PASS
+
+Resultado: 1/1 turnos con validación correcta.
+Evidencia completa: C:\Users\maxim\Documents\Proyectos\CorePulse-IA\evidence\ep2\entrega_20261114T025819Z\groq_na.json

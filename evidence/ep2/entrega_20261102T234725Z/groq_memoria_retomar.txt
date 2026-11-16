@@ -1,0 +1,29 @@
+CorePulse-IA | langgraph | groq
+Caso: Nueva ejecución del programa: recuperar el antecedente y reevaluar con temperatura no verificable.
+
+Turno 1/1 | Ruta: cpu | Prioridad: requiere verificación
+  Decisión: Verificar el sensor antes de concluir
+  Motivo: CPU alta sin temperatura verificable: no inferir estado térmico. Se incorporó memoria
+    recuperada de turnos previos.
+  Datos: CPU: 96 % | Temperatura CPU: N/A | RAM: 72 %
+  Memoria recuperada: 0 eventos recientes; 1 recuerdos persistentes.
+  Herramientas: memory_recall -> consult_telemetry -> consult_knowledge -> reason_conditions ->
+    request_verification -> write_case_report -> memory_persist
+  Interpretación: El equipo identificado como LAB-VALPO-17 reportó lentitud al abrir aplicaciones.
+    La telemetría actual muestra un uso de CPU muy alto (96 %) y un uso de RAM elevado (72 %). La
+    temperatura de la CPU no está disponible (N/A), por lo que no se puede determinar si está dentro
+    de los límites seguros. Según la política REAL_OR_NA, la ausencia de datos de temperatura impide
+    cualquier valoración cualitativa de su estado…
+  - Monitorear continuamente el uso de CPU y, si persiste el 96 % de utilización, identificar y
+    cerrar aplicaciones o procesos que consuman recursos excesivos [S3].
+  - Obtener una medición de la temperatura de la CPU mediante una herramienta de monitoreo (por
+    ejemplo, HWMonitor) para confirmar que no supera el Tjmax de 105 °C especificado para el Ryzen 7
+    5800H [S1].
+  - Verificar que el sistema de refrigeración (ventiladores, disipador) esté limpio y funcionando
+    correctamente; realizar una limpieza física si se observa acumulación de polvo, siempre bajo
+    supervisión del usuario [S3].
+  Fuentes RAG: 4 | Validación: PASS
+  Informe: C:\Users\maxim\Documents\Proyectos\CorePulse-IA_EP1             INGENIERÍA DE SOLUCIONES CON INTELIGENCIA ARTIFICIAL\evidence\ep2\entrega_20261102T234725Z\groq_memoria_retomar\reports\inc-memoria-ep2_20261102T234933Z.md
+
+Resultado: 1/1 turnos con validación correcta.
+Evidencia completa: C:\Users\maxim\Documents\Proyectos\CorePulse-IA_EP1             INGENIERÍA DE SOLUCIONES CON INTELIGENCIA ARTIFICIAL\evidence\ep2\entrega_20261102T234725Z\groq_memoria_retomar.json

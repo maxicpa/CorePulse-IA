@@ -1,0 +1,25 @@
+CorePulse-IA | langgraph | groq
+Caso: El agente debe cambiar a verificación cuando la CPU está alta pero la temperatura no es verificable.
+
+Turno 1/1 | Ruta: cpu | Prioridad: requiere verificación
+  Decisión: Verificar el sensor antes de concluir
+  Motivo: CPU alta sin temperatura verificable: no inferir estado térmico.
+  Datos: CPU: 96 % | Temperatura CPU: N/A | RAM: 72 %
+  Memoria recuperada: 0 eventos recientes; 0 recuerdos persistentes.
+  Herramientas: memory_recall -> consult_telemetry -> consult_knowledge -> reason_conditions ->
+    request_verification -> memory_persist
+  Interpretación: Se observa un uso de CPU muy alto (96 %). La temperatura de la CPU no está
+    disponible (N/A), por lo que no se puede evaluar su estado térmico ni compararlo con el Tjmax
+    especificado para el Ryzen 7 5800H. La alta carga sugiere que el sistema está bajo una demanda
+    significativa, pero sin datos de temperatura no se puede afirmar que exista un problema de
+    sobrecalentamiento. La incertidumbre persiste respecto al estado…
+  - Revisar los procesos y servicios que consumen CPU y, si es posible, cerrar o limitar los que no
+    son críticos para reducir la carga; acción segura y reversible [S3].
+  - Verificar que el sistema de refrigeración (ventiladores, disipador) esté limpio y funcionando
+    correctamente; si se detecta polvo, limpiarlo cuidadosamente [S3].
+  - Habilitar o consultar una herramienta de monitoreo de temperatura para obtener lecturas reales y
+    poder comparar con el Tjmax de 105 °C del Ryzen 7 5800H [S1].
+  Fuentes RAG: 4 | Validación: PASS
+
+Resultado: 1/1 turnos con validación correcta.
+Evidencia completa: C:\Users\maxim\Documents\Proyectos\CorePulse-IA_EP1             INGENIERÍA DE SOLUCIONES CON INTELIGENCIA ARTIFICIAL\evidence\ep2\entrega_20261102T234725Z\groq_na.json

@@ -1,0 +1,28 @@
+CorePulse-IA | langgraph | groq
+Caso: Nueva ejecución del programa: recuperar el antecedente y reevaluar con temperatura no verificable.
+
+Turno 1/1 | Ruta: cpu | Prioridad: requiere verificación
+  Decisión: Verificar el sensor antes de concluir
+  Motivo: CPU alta sin temperatura verificable: no inferir estado térmico. Se incorporó memoria
+    recuperada de turnos previos.
+  Datos: CPU: 96 % | Temperatura CPU: N/A | RAM: 72 %
+  Memoria recuperada: 0 eventos recientes; 1 recuerdos persistentes.
+  Herramientas: memory_recall -> consult_telemetry -> consult_knowledge -> reason_conditions ->
+    request_verification -> write_case_report -> memory_persist
+  Interpretación: El uso de CPU está en 96 %, lo que indica una carga muy alta; la temperatura no
+    está disponible, por lo que no se puede determinar si está dentro de límites seguros (Tjmax =
+    105 °C según [S1]). El uso de RAM es 72 %, lo que sugiere una presión moderada de memoria. Los
+    demás indicadores (GPU, almacenamiento, latencia de red, estado del sistema) están marcados como
+    N/A y no pueden evaluarse. Según el criterio interno…
+  - Monitorear continuamente el uso de CPU y, si persiste por encima del 90 % durante períodos
+    prolongados, identificar y limitar procesos intensivos que consumen recursos [S3].
+  - Verificar el funcionamiento del sensor de temperatura; reinstalar controladores o usar
+    herramientas de diagnóstico para obtener lecturas, ya que la ausencia de datos impide evaluar
+    riesgos térmicos [S4].
+  - Asegurar una adecuada ventilación del equipo y limpiar disipadores para prevenir
+    sobrecalentamiento potencial, siguiendo las recomendaciones de AMD para el Ryzen 7 5800H [S1].
+  Fuentes RAG: 4 | Validación: PASS
+  Informe: C:\Users\maxim\Documents\Proyectos\CorePulse-IA_EP1             INGENIERÍA DE SOLUCIONES CON INTELIGENCIA ARTIFICIAL\evidence\ep2\entrega_20261103T003001Z\groq_memoria_retomar\reports\inc-memoria-ep2_20261103T003151Z.md
+
+Resultado: 1/1 turnos con validación correcta.
+Evidencia completa: C:\Users\maxim\Documents\Proyectos\CorePulse-IA_EP1             INGENIERÍA DE SOLUCIONES CON INTELIGENCIA ARTIFICIAL\evidence\ep2\entrega_20261103T003001Z\groq_memoria_retomar.json

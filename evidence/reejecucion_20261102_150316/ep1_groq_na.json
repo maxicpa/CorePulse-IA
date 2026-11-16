@@ -1,0 +1,211 @@
+{
+  "schema_version": "1.2",
+  "prompt_contract_version": "3.2",
+  "generated_at_utc": "2026-11-02T18:06:03.837526+00:00",
+  "query": "Analiza el uso de CPU. Si no existe temperatura real, no la inventes.",
+  "route": "cpu",
+  "conversation_context": [],
+  "telemetry_input": {
+    "cpu_vendor": "AMD",
+    "cpu_model": "AMD Ryzen 7 5800H",
+    "cpu_usage": 96,
+    "cpu_temperature": "N/A",
+    "ram_usage": 72
+  },
+  "hardware_context": {
+    "cpu_vendor": "AMD",
+    "cpu_model": "AMD Ryzen 7 5800H"
+  },
+  "measured_data": {
+    "cpu_usage": "96 %",
+    "cpu_temperature": "N/A",
+    "gpu_usage": "N/A",
+    "gpu_temperature": "N/A",
+    "ram_usage": "72 %",
+    "storage_usage": "N/A",
+    "network_latency_ms": "N/A",
+    "system_status": "N/A"
+  },
+  "retrieved_sources": [
+    {
+      "id": "S1",
+      "chunk_id": "EXT-AMD-RYZEN-5800H",
+      "type": "external",
+      "topic": "cpu",
+      "title": "AMD Ryzen 7 5800H: especificación térmica oficial",
+      "source": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-7-5800h.html"
+    },
+    {
+      "id": "S2",
+      "chunk_id": "EXT-AMD-PROCESSOR-SPECS",
+      "type": "external",
+      "topic": "cpu",
+      "title": "AMD: Tjmax depende del modelo de procesador",
+      "source": "https://www.amd.com/en/products/specifications/processors.html"
+    },
+    {
+      "id": "S3",
+      "chunk_id": "INT-CPU-DIAG",
+      "type": "internal",
+      "topic": "cpu",
+      "title": "Criterio interno de diagnóstico de CPU",
+      "source": "core/diagnostic_summary.py"
+    },
+    {
+      "id": "S4",
+      "chunk_id": "INT-REAL-OR-NA",
+      "type": "internal",
+      "topic": "general",
+      "title": "Política REAL_OR_NA de CorePulse",
+      "source": "core/telemetry.py"
+    }
+  ],
+  "retrieval_trace": [
+    {
+      "source_id": "S1",
+      "chunk_id": "EXT-AMD-RYZEN-5800H",
+      "topic": "cpu",
+      "source_type": "external",
+      "score": 11.6,
+      "score_components": {
+        "token_overlap": 3,
+        "route_bonus": 4.0,
+        "general_bonus": 0.0,
+        "source_type_bonus": 0.1,
+        "vendor_bonus": 3.0,
+        "model_bonus": 1.5
+      },
+      "vendor_policy": "vendor_match",
+      "selection_reason": "ranked_vendor_match"
+    },
+    {
+      "source_id": "S2",
+      "chunk_id": "EXT-AMD-PROCESSOR-SPECS",
+      "topic": "cpu",
+      "source_type": "external",
+      "score": 9.6,
+      "score_components": {
+        "token_overlap": 2,
+        "route_bonus": 4.0,
+        "general_bonus": 0.0,
+        "source_type_bonus": 0.1,
+        "vendor_bonus": 3.0,
+        "model_bonus": 0.5
+      },
+      "vendor_policy": "vendor_match",
+      "selection_reason": "ranked_vendor_match"
+    },
+    {
+      "source_id": "S3",
+      "chunk_id": "INT-CPU-DIAG",
+      "topic": "cpu",
+      "source_type": "internal",
+      "score": 7.15,
+      "score_components": {
+        "token_overlap": 3,
+        "route_bonus": 4.0,
+        "general_bonus": 0.0,
+        "source_type_bonus": 0.15,
+        "vendor_bonus": 0.0,
+        "model_bonus": 0.0
+      },
+      "vendor_policy": "not_applicable",
+      "selection_reason": "ranked"
+    },
+    {
+      "source_id": "S4",
+      "chunk_id": "INT-REAL-OR-NA",
+      "topic": "general",
+      "source_type": "internal",
+      "score": 2.15,
+      "score_components": {
+        "token_overlap": 1,
+        "route_bonus": 0.0,
+        "general_bonus": 1.0,
+        "source_type_bonus": 0.15,
+        "vendor_bonus": 0.0,
+        "model_bonus": 0.0
+      },
+      "vendor_policy": "not_applicable",
+      "selection_reason": "ranked"
+    }
+  ],
+  "provider": {
+    "name": "groq",
+    "model": "openai/gpt-oss-120b",
+    "real_llm": true
+  },
+  "prompt_sha256": "aaeb50f09824621c13f9dba9afc5b8e4f5383e54e2d198cf1966f69dd2e57a04",
+  "generation_attempts": 1,
+  "validation_attempts": [
+    {
+      "attempt": 1,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "response": {
+    "measured_data": {
+      "cpu_usage": "96 %",
+      "cpu_temperature": "N/A",
+      "gpu_usage": "N/A",
+      "gpu_temperature": "N/A",
+      "ram_usage": "72 %",
+      "storage_usage": "N/A",
+      "network_latency_ms": "N/A",
+      "system_status": "N/A"
+    },
+    "interpretation": "El uso de CPU es muy alto (96 %). No se dispone de temperatura real, por lo que no se puede determinar si el procesador está operando dentro de los límites térmicos; la falta de datos introduce incertidumbre sobre el estado térmico. Según la política REAL_OR_NA, la métrica de temperatura se mantiene como N/A y no se interpreta como alta, normal o crítica. El alto uso sugiere revisar la carga y la refrigeración, pero sin evidencia de temperatura no se puede atribuir una causa directa [S3][S4].",
+    "retrieved_information": [
+      "El modelo AMD Ryzen 7 5800H tiene un Tjmax de 105 °C según la especificación oficial [S1].",
+      "Las especificaciones de temperatura máxima son específicas por modelo y no deben extrapolarse a otros procesadores [S2].",
+      "El diagnóstico debe separar observación de causalidad; un uso alto no implica causa directa sin datos adicionales [S3].",
+      "La política REAL_OR_NA prohíbe inventar valores para métricas N/A [S4]."
+    ],
+    "recommendations": [
+      "Reducir la carga de trabajo cerrando aplicaciones no esenciales para bajar el uso de CPU [S3].",
+      "Verificar que el sistema de refrigeración (ventiladores, disipador) esté limpio y funcionando correctamente [S1].",
+      "Configurar monitoreo continuo de temperatura para obtener datos reales y poder evaluar el estado térmico [S4]."
+    ],
+    "sources": [
+      {
+        "id": "S1",
+        "chunk_id": "EXT-AMD-RYZEN-5800H",
+        "type": "external",
+        "topic": "cpu",
+        "title": "AMD Ryzen 7 5800H: especificación térmica oficial",
+        "source": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-7-5800h.html"
+      },
+      {
+        "id": "S2",
+        "chunk_id": "EXT-AMD-PROCESSOR-SPECS",
+        "type": "external",
+        "topic": "cpu",
+        "title": "AMD: Tjmax depende del modelo de procesador",
+        "source": "https://www.amd.com/en/products/specifications/processors.html"
+      },
+      {
+        "id": "S3",
+        "chunk_id": "INT-CPU-DIAG",
+        "type": "internal",
+        "topic": "cpu",
+        "title": "Criterio interno de diagnóstico de CPU",
+        "source": "core/diagnostic_summary.py"
+      },
+      {
+        "id": "S4",
+        "chunk_id": "INT-REAL-OR-NA",
+        "type": "internal",
+        "topic": "general",
+        "title": "Política REAL_OR_NA de CorePulse",
+        "source": "core/telemetry.py"
+      }
+    ]
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": []
+  }
+}

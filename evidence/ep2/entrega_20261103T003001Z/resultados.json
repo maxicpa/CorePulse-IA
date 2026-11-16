@@ -1,0 +1,184 @@
+{
+  "generated_at_utc": "2026-11-03T00:31:51.268578+00:00",
+  "all_passed": true,
+  "steps": [
+    {
+      "name": "pytest",
+      "exit_code": 0,
+      "arguments": [
+        "-m",
+        "pytest",
+        "-q",
+        "--basetemp",
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA_EP1             INGENIERÍA DE SOLUCIONES CON INTELIGENCIA ARTIFICIAL\\.corepulse_agent\\pytest_20261103T003001Z"
+      ]
+    },
+    {
+      "name": "self_check_ep1",
+      "exit_code": 0,
+      "arguments": [
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA_EP1             INGENIERÍA DE SOLUCIONES CON INTELIGENCIA ARTIFICIAL\\tools\\isy0101_self_check.py"
+      ]
+    },
+    {
+      "name": "self_check_ep2",
+      "exit_code": 0,
+      "arguments": [
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA_EP1             INGENIERÍA DE SOLUCIONES CON INTELIGENCIA ARTIFICIAL\\tools\\isy0101_ep2_self_check.py"
+      ]
+    },
+    {
+      "name": "mock_multietapa",
+      "exit_code": 0,
+      "arguments": [
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA_EP1             INGENIERÍA DE SOLUCIONES CON INTELIGENCIA ARTIFICIAL\\tools\\corepulse_agent_cli.py",
+        "--framework",
+        "langgraph",
+        "--provider",
+        "mock",
+        "--scenario",
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA_EP1             INGENIERÍA DE SOLUCIONES CON INTELIGENCIA ARTIFICIAL\\examples\\agent\\scenario_incidente_multietapa.json",
+        "--memory-db",
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA_EP1             INGENIERÍA DE SOLUCIONES CON INTELIGENCIA ARTIFICIAL\\evidence\\ep2\\entrega_20261103T003001Z\\mock_multietapa\\memory.sqlite3",
+        "--output-dir",
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA_EP1             INGENIERÍA DE SOLUCIONES CON INTELIGENCIA ARTIFICIAL\\evidence\\ep2\\entrega_20261103T003001Z\\mock_multietapa\\reports",
+        "--evidence",
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA_EP1             INGENIERÍA DE SOLUCIONES CON INTELIGENCIA ARTIFICIAL\\evidence\\ep2\\entrega_20261103T003001Z\\mock_multietapa.json"
+      ]
+    },
+    {
+      "name": "mock_na",
+      "exit_code": 0,
+      "arguments": [
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA_EP1             INGENIERÍA DE SOLUCIONES CON INTELIGENCIA ARTIFICIAL\\tools\\corepulse_agent_cli.py",
+        "--framework",
+        "langgraph",
+        "--provider",
+        "mock",
+        "--scenario",
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA_EP1             INGENIERÍA DE SOLUCIONES CON INTELIGENCIA ARTIFICIAL\\examples\\agent\\scenario_sensor_na.json",
+        "--memory-db",
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA_EP1             INGENIERÍA DE SOLUCIONES CON INTELIGENCIA ARTIFICIAL\\evidence\\ep2\\entrega_20261103T003001Z\\mock_na\\memory.sqlite3",
+        "--output-dir",
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA_EP1             INGENIERÍA DE SOLUCIONES CON INTELIGENCIA ARTIFICIAL\\evidence\\ep2\\entrega_20261103T003001Z\\mock_na\\reports",
+        "--evidence",
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA_EP1             INGENIERÍA DE SOLUCIONES CON INTELIGENCIA ARTIFICIAL\\evidence\\ep2\\entrega_20261103T003001Z\\mock_na.json"
+      ]
+    },
+    {
+      "name": "mock_memoria_inicio",
+      "exit_code": 0,
+      "arguments": [
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA_EP1             INGENIERÍA DE SOLUCIONES CON INTELIGENCIA ARTIFICIAL\\tools\\corepulse_agent_cli.py",
+        "--framework",
+        "langgraph",
+        "--provider",
+        "mock",
+        "--scenario",
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA_EP1             INGENIERÍA DE SOLUCIONES CON INTELIGENCIA ARTIFICIAL\\examples\\agent\\scenario_memoria_inicio.json",
+        "--memory-db",
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA_EP1             INGENIERÍA DE SOLUCIONES CON INTELIGENCIA ARTIFICIAL\\evidence\\ep2\\entrega_20261103T003001Z\\mock_memoria\\memory.sqlite3",
+        "--output-dir",
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA_EP1             INGENIERÍA DE SOLUCIONES CON INTELIGENCIA ARTIFICIAL\\evidence\\ep2\\entrega_20261103T003001Z\\mock_memoria_inicio\\reports",
+        "--evidence",
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA_EP1             INGENIERÍA DE SOLUCIONES CON INTELIGENCIA ARTIFICIAL\\evidence\\ep2\\entrega_20261103T003001Z\\mock_memoria_inicio.json"
+      ]
+    },
+    {
+      "name": "mock_memoria_retomar",
+      "exit_code": 0,
+      "arguments": [
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA_EP1             INGENIERÍA DE SOLUCIONES CON INTELIGENCIA ARTIFICIAL\\tools\\corepulse_agent_cli.py",
+        "--framework",
+        "langgraph",
+        "--provider",
+        "mock",
+        "--scenario",
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA_EP1             INGENIERÍA DE SOLUCIONES CON INTELIGENCIA ARTIFICIAL\\examples\\agent\\scenario_memoria_retomar.json",
+        "--memory-db",
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA_EP1             INGENIERÍA DE SOLUCIONES CON INTELIGENCIA ARTIFICIAL\\evidence\\ep2\\entrega_20261103T003001Z\\mock_memoria\\memory.sqlite3",
+        "--output-dir",
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA_EP1             INGENIERÍA DE SOLUCIONES CON INTELIGENCIA ARTIFICIAL\\evidence\\ep2\\entrega_20261103T003001Z\\mock_memoria_retomar\\reports",
+        "--evidence",
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA_EP1             INGENIERÍA DE SOLUCIONES CON INTELIGENCIA ARTIFICIAL\\evidence\\ep2\\entrega_20261103T003001Z\\mock_memoria_retomar.json"
+      ]
+    },
+    {
+      "name": "groq_multietapa",
+      "exit_code": 0,
+      "arguments": [
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA_EP1             INGENIERÍA DE SOLUCIONES CON INTELIGENCIA ARTIFICIAL\\tools\\corepulse_agent_cli.py",
+        "--framework",
+        "langgraph",
+        "--provider",
+        "groq",
+        "--scenario",
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA_EP1             INGENIERÍA DE SOLUCIONES CON INTELIGENCIA ARTIFICIAL\\examples\\agent\\scenario_incidente_multietapa.json",
+        "--memory-db",
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA_EP1             INGENIERÍA DE SOLUCIONES CON INTELIGENCIA ARTIFICIAL\\evidence\\ep2\\entrega_20261103T003001Z\\groq_multietapa\\memory.sqlite3",
+        "--output-dir",
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA_EP1             INGENIERÍA DE SOLUCIONES CON INTELIGENCIA ARTIFICIAL\\evidence\\ep2\\entrega_20261103T003001Z\\groq_multietapa\\reports",
+        "--evidence",
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA_EP1             INGENIERÍA DE SOLUCIONES CON INTELIGENCIA ARTIFICIAL\\evidence\\ep2\\entrega_20261103T003001Z\\groq_multietapa.json"
+      ]
+    },
+    {
+      "name": "groq_na",
+      "exit_code": 0,
+      "arguments": [
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA_EP1             INGENIERÍA DE SOLUCIONES CON INTELIGENCIA ARTIFICIAL\\tools\\corepulse_agent_cli.py",
+        "--framework",
+        "langgraph",
+        "--provider",
+        "groq",
+        "--scenario",
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA_EP1             INGENIERÍA DE SOLUCIONES CON INTELIGENCIA ARTIFICIAL\\examples\\agent\\scenario_sensor_na.json",
+        "--memory-db",
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA_EP1             INGENIERÍA DE SOLUCIONES CON INTELIGENCIA ARTIFICIAL\\evidence\\ep2\\entrega_20261103T003001Z\\groq_na\\memory.sqlite3",
+        "--output-dir",
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA_EP1             INGENIERÍA DE SOLUCIONES CON INTELIGENCIA ARTIFICIAL\\evidence\\ep2\\entrega_20261103T003001Z\\groq_na\\reports",
+        "--evidence",
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA_EP1             INGENIERÍA DE SOLUCIONES CON INTELIGENCIA ARTIFICIAL\\evidence\\ep2\\entrega_20261103T003001Z\\groq_na.json"
+      ]
+    },
+    {
+      "name": "groq_memoria_inicio",
+      "exit_code": 0,
+      "arguments": [
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA_EP1             INGENIERÍA DE SOLUCIONES CON INTELIGENCIA ARTIFICIAL\\tools\\corepulse_agent_cli.py",
+        "--framework",
+        "langgraph",
+        "--provider",
+        "groq",
+        "--scenario",
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA_EP1             INGENIERÍA DE SOLUCIONES CON INTELIGENCIA ARTIFICIAL\\examples\\agent\\scenario_memoria_inicio.json",
+        "--memory-db",
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA_EP1             INGENIERÍA DE SOLUCIONES CON INTELIGENCIA ARTIFICIAL\\evidence\\ep2\\entrega_20261103T003001Z\\groq_memoria\\memory.sqlite3",
+        "--output-dir",
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA_EP1             INGENIERÍA DE SOLUCIONES CON INTELIGENCIA ARTIFICIAL\\evidence\\ep2\\entrega_20261103T003001Z\\groq_memoria_inicio\\reports",
+        "--evidence",
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA_EP1             INGENIERÍA DE SOLUCIONES CON INTELIGENCIA ARTIFICIAL\\evidence\\ep2\\entrega_20261103T003001Z\\groq_memoria_inicio.json"
+      ]
+    },
+    {
+      "name": "groq_memoria_retomar",
+      "exit_code": 0,
+      "arguments": [
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA_EP1             INGENIERÍA DE SOLUCIONES CON INTELIGENCIA ARTIFICIAL\\tools\\corepulse_agent_cli.py",
+        "--framework",
+        "langgraph",
+        "--provider",
+        "groq",
+        "--scenario",
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA_EP1             INGENIERÍA DE SOLUCIONES CON INTELIGENCIA ARTIFICIAL\\examples\\agent\\scenario_memoria_retomar.json",
+        "--memory-db",
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA_EP1             INGENIERÍA DE SOLUCIONES CON INTELIGENCIA ARTIFICIAL\\evidence\\ep2\\entrega_20261103T003001Z\\groq_memoria\\memory.sqlite3",
+        "--output-dir",
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA_EP1             INGENIERÍA DE SOLUCIONES CON INTELIGENCIA ARTIFICIAL\\evidence\\ep2\\entrega_20261103T003001Z\\groq_memoria_retomar\\reports",
+        "--evidence",
+        "C:\\Users\\maxim\\Documents\\Proyectos\\CorePulse-IA_EP1             INGENIERÍA DE SOLUCIONES CON INTELIGENCIA ARTIFICIAL\\evidence\\ep2\\entrega_20261103T003001Z\\groq_memoria_retomar.json"
+      ]
+    }
+  ],
+  "evidence_directory": "evidence\\ep2\\entrega_20261103T003001Z"
+}

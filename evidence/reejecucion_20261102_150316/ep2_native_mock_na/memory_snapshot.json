@@ -1,0 +1,10 @@
+[
+  {
+    "id": 1,
+    "session_id": "INC-2026-NA",
+    "kind": "case_turn",
+    "content": "Ruta cpu; prioridad verification_required; decisión verificar_sensor_antes_de_concluir. Resumen: La interpretación requiere considerar únicamente los datos medidos y las fuentes recuperadas. Validación=PASS.",
+    "metadata_json": "{\"decision\": \"verificar_sensor_antes_de_concluir\", \"priority\": \"verification_required\", \"route\": \"cpu\"}",
+    "created_at_utc": "2026-11-02T18:04:44.847677+00:00"
+  }
+]
