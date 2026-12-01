@@ -6,6 +6,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from ..observability import TraceRecorder, observed_run, span
 from ..pipeline import CorePulseAIPipeline
 from ..providers import LLMProvider
 from ..sanitization import sanitize_query
@@ -23,7 +24,9 @@ class CorePulseAgent:
     framework_name = "corepulse-native"
 
     def __init__(self, provider: LLMProvider, knowledge_dir: str | Path, *,
-                 memory_db: str | Path, output_dir: str | Path):
+                 memory_db: str | Path, output_dir: str | Path,
+                 observer: TraceRecorder | None = None):
+        self.observer = observer
         self.pipeline = CorePulseAIPipeline(provider, knowledge_dir)
         self.memory = MemoryManager(memory_db)
         self.planner = AdaptivePlanner()
@@ -123,6 +126,17 @@ class CorePulseAgent:
         self._record(work, ToolResult("memory_persist", True, {
             "memory_id": memory_id, "db": str(self.memory.long_term.path)}))
 
+    @staticmethod
+    def run_stage(name, stage, work):
+        with span(name) as fields:
+            recorded = len(work["tool_trace"])
+            stage(work)
+            failures = sum(not entry["success"] for entry in work["tool_trace"][recorded:])
+            if failures:
+                blocked = name == "write_case_report" and not work["pipeline"]["validation"]["valid"]
+                fields.update(status="policy_blocked" if blocked else "tool_error",
+                              tool_failures=failures)
+
     def finalize(self, work: dict, *, framework: str | None = None,
                  path: list[str] | None = None, branch: str | None = None) -> dict:
         agent = {"name": "CorePulse-IA Agent", "framework": framework or self.framework_name,
@@ -141,8 +155,21 @@ class CorePulseAgent:
 
     def run(self, query: str, telemetry: dict[str, Any], *, session_id: str = "default",
             write_report: bool | None = None) -> dict[str, Any]:
-        work = self.intake(query, telemetry, session_id, write_report)
-        for stage in (self.recall, self.plan, self.consult_telemetry, self.consult_knowledge,
-                      self.reason, self.review, self.interpret, self.write, self.persist):
-            stage(work)
-        return self.finalize(work)
+        def execute():
+            with span("intake"):
+                work = self.intake(query, telemetry, session_id, write_report)
+            stages = {
+                "memory_recall": self.recall, "planning": self.plan,
+                "consult_telemetry": self.consult_telemetry,
+                "consult_knowledge": self.consult_knowledge, "reason_conditions": self.reason,
+                "review": self.review, "llm_interpretation": self.interpret,
+                "write_case_report": self.write, "memory_persist": self.persist,
+            }
+            for name, stage in stages.items():
+                if name == "write_case_report" and not work["request_write"]:
+                    continue
+                self.run_stage(name, stage, work)
+            with span("finalize"):
+                return self.finalize(work)
+
+        return observed_run(self.observer, self.framework_name, self.pipeline.provider.provider_name, execute)

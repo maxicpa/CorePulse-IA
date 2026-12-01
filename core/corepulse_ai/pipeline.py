@@ -9,6 +9,7 @@ from typing import Any
 from .context import compact_measured_data, extract_hardware_context, normalize_telemetry
 from .conversation import normalize_history
 from .models import KnowledgeChunk
+from .observability import span
 from .prompts import PROMPT_CONTRACT_VERSION, build_prompt
 from .providers import LLMProvider
 from .retriever import CorePulseRetriever
@@ -51,25 +52,31 @@ class CorePulseAIPipeline:
         hardware_context = extract_hardware_context(telemetry)
         normalized = normalize_telemetry(telemetry)
         measured_data = compact_measured_data(normalized)
-        chunks, retrieval_trace = self.retriever.retrieve_with_trace(
-            sanitized_query,
-            route=route,
-            limit=4,
-            hardware_context=hardware_context,
-        )
+        with span("rag.retrieve") as fields:
+            chunks, retrieval_trace = self.retriever.retrieve_with_trace(
+                sanitized_query, route=route, limit=4, hardware_context=hardware_context,
+            )
+            fields["source_count"] = len(chunks)
         prompt = build_prompt(
             sanitized_query, route, measured_data, chunks, normalized_history,
             hardware_context=hardware_context,
         )
-        raw = self.provider.generate(prompt)
-        response = parse_json_response(raw)
+        def generate_and_validate(text, attempt):
+            with span("llm.generate") as fields:
+                fields["attempt"] = attempt
+                raw = self.provider.generate(text)
+            with span("llm.validate") as fields:
+                fields["attempt"] = attempt
+                candidate = parse_json_response(raw)
+                # Los sensores y el manifiesto provienen de entradas controladas.
+                candidate["measured_data"] = measured_data
+                candidate["sources"] = self._source_manifest(chunks)
+                check = validate_response(candidate, measured_data, chunks)
+                fields.update(error_count=len(check.errors), warning_count=len(check.warnings),
+                              status="ok" if check.valid else "validation_rejected")
+                return candidate, check
 
-        # Controles duros: el LLM nunca decide los sensores mostrados, sus
-        # valores ni el manifiesto de fuentes recuperadas.
-        response["measured_data"] = measured_data
-        response["sources"] = self._source_manifest(chunks)
-
-        validation = validate_response(response, measured_data, chunks)
+        response, validation = generate_and_validate(prompt, 1)
         validation_attempts = [
             {
                 "attempt": 1,
@@ -101,11 +108,7 @@ class CorePulseAIPipeline:
                 + json.dumps(repair_feedback, ensure_ascii=False, indent=2)
                 + "\n</VALIDATION_FEEDBACK>"
             )
-            raw = self.provider.generate(repair_prompt)
-            response = parse_json_response(raw)
-            response["measured_data"] = measured_data
-            response["sources"] = self._source_manifest(chunks)
-            validation = validate_response(response, measured_data, chunks)
+            response, validation = generate_and_validate(repair_prompt, 2)
             validation_attempts.append(
                 {
                     "attempt": 2,

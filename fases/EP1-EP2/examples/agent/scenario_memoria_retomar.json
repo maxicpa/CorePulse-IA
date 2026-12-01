@@ -1,0 +1,10 @@
+{
+  "scenario_id": "memoria_retomar",
+  "description": "Nueva ejecución del programa: recuperar el antecedente y reevaluar con temperatura no verificable.",
+  "session_id": "INC-MEMORIA-EP2",
+  "turns": [{
+    "query": "Retoma el caso de CPU. Menciona el identificador del equipo y el problema informado solo si constan en los antecedentes persistidos. Evalúa únicamente la telemetría actual y genera un informe.",
+    "telemetry": {"cpu_vendor": "AMD", "cpu_model": "AMD Ryzen 7 5800H", "cpu_usage": 96, "cpu_temperature": "N/A", "ram_usage": 72},
+    "write_report": true
+  }]
+}

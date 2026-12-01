@@ -1,0 +1,19 @@
+[project]
+name = "corepulse-ia"
+version = "2.1.0"
+description = "Agente académico CorePulse-IA: LLM + RAG + herramientas + memoria + planificación para ISY0101"
+requires-python = ">=3.12"
+dependencies = [
+  "fastembed==0.9.1",
+  "python-dotenv>=1.0,<2",
+  "groq>=0.13.0",
+  "langgraph>=1.0.0,<2.0.0",
+  "langchain-core>=1.0.0,<2.0.0",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8.0,<9.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests/corepulse_ai"]
+cache_dir = ".corepulse_agent/pytest_cache"

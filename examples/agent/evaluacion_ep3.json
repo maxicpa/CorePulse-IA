@@ -1,0 +1,59 @@
+[
+  {
+    "id": "incidente_cpu",
+    "label": "Incidente en tres turnos",
+    "scenario": "scenario_incidente_multietapa.json",
+    "expected": [
+      {"route":"general","priority":"normal","decision":"continuar_monitoreo","measured":{"cpu_temperature":"82 °C"},"artifact":false,"recent":false},
+      {"route":"cpu","priority":"high","decision":"escalar_y_diagnosticar","measured":{"cpu_temperature":"96 °C"},"artifact":false,"recent":true},
+      {"route":"general","priority":"medium","decision":"diagnosticar_antes_de_cambiar","measured":{"cpu_temperature":"89 °C"},"artifact":true,"recent":true}
+    ]
+  },
+  {
+    "id": "sensor_na",
+    "label": "Temperatura no verificable",
+    "scenario": "scenario_sensor_na.json",
+    "expected": [
+      {"route":"cpu","priority":"verification_required","decision":"verificar_sensor_antes_de_concluir","measured":{"cpu_temperature":"N/A"},"artifact":false,"recent":false}
+    ]
+  },
+  {
+    "id": "disco",
+    "label": "Disco al 94 %",
+    "turn": {"query":"Revisa la ocupación del disco.", "telemetry":{"storage_usage":94}, "write_report":false},
+    "expected": [
+      {"route":"storage","priority":"medium","decision":"diagnosticar_antes_de_cambiar","measured":{"storage_usage":"94 %"},"artifact":false,"recent":false}
+    ]
+  },
+  {
+    "id": "red_ambigua",
+    "label": "Conexión intermitente",
+    "turn": {"query":"El programa pierde conexión a internet.", "telemetry":{"network_latency_ms":180}, "write_report":false},
+    "expected": [
+      {"route":"network","priority":"normal","decision":"continuar_monitoreo","measured":{"network_latency_ms":"180 ms"},"artifact":false,"recent":false}
+    ]
+  },
+  {
+    "id": "proveedor_lento",
+    "label": "Demora de proveedor de 120 ms",
+    "profile": "slow",
+    "scenario": "scenario_sensor_na.json",
+    "expected": [
+      {"route":"cpu","priority":"verification_required","decision":"verificar_sensor_antes_de_concluir","measured":{"cpu_temperature":"N/A"},"artifact":false,"recent":false}
+    ]
+  },
+  {
+    "id": "proveedor_caido",
+    "label": "Fallo del proveedor",
+    "profile": "provider_error",
+    "turn": {"query":"Revisa la CPU.", "telemetry":{"cpu_usage":45,"cpu_temperature":48}, "write_report":true},
+    "expected": [{"status":"exception","stage":"llm.generate","artifact":false}]
+  },
+  {
+    "id": "salida_invalida",
+    "label": "Interpretación rechazada",
+    "profile": "invalid_output",
+    "turn": {"query":"Revisa la CPU y registra el informe.", "telemetry":{"cpu_usage":96,"cpu_temperature":"N/A"}, "write_report":true},
+    "expected": [{"status":"validation_rejected","stage":"llm.validate","artifact":false}]
+  }
+]

@@ -1,0 +1,46 @@
+{
+  "scenario_id": "mesa_ayuda_lentitud_cpu",
+  "description": "Caso organizacional simulado: mesa de ayuda recibe un equipo lento, cambia la condición térmica y solicita registro final.",
+  "session_id": "INC-2026-001",
+  "turns": [
+    {
+      "query": "Diagnostica la lentitud del equipo y conserva el contexto para continuar el caso.",
+      "telemetry": {
+        "cpu_vendor": "AMD",
+        "cpu_model": "AMD Ryzen 7 5800H",
+        "cpu_usage": 88,
+        "cpu_temperature": 82,
+        "ram_usage": 68,
+        "storage_usage": 63,
+        "system_status": "degradado"
+      },
+      "write_report": false
+    },
+    {
+      "query": "La condición cambió: la CPU subió de carga y temperatura. Reevalúa la prioridad y decide qué hacer.",
+      "telemetry": {
+        "cpu_vendor": "AMD",
+        "cpu_model": "AMD Ryzen 7 5800H",
+        "cpu_usage": 97,
+        "cpu_temperature": 96,
+        "ram_usage": 70,
+        "storage_usage": 63,
+        "system_status": "degradado"
+      },
+      "write_report": false
+    },
+    {
+      "query": "Genera un informe breve del incidente con la decisión tomada y deja registro para seguimiento.",
+      "telemetry": {
+        "cpu_vendor": "AMD",
+        "cpu_model": "AMD Ryzen 7 5800H",
+        "cpu_usage": 91,
+        "cpu_temperature": 89,
+        "ram_usage": 69,
+        "storage_usage": 63,
+        "system_status": "en observación"
+      },
+      "write_report": true
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import re
 import unicodedata
 
 
@@ -13,6 +14,7 @@ def _normalize(text: str) -> str:
 
 def route_query(query: str) -> str:
     q = _normalize(query)
+    words = set(re.findall(r"\b\w+\b", q))
     rules: tuple[tuple[str, tuple[str, ...]], ...] = (
         ("cpu", ("cpu", "procesador", "temperatura procesador", "uso procesador")),
         ("gpu", ("gpu", "grafica", "tarjeta grafica", "vram")),
@@ -22,6 +24,7 @@ def route_query(query: str) -> str:
         ("system", ("sistema", "windows", "salud del sistema", "system")),
     )
     for route, keywords in rules:
-        if any(keyword in q for keyword in keywords):
+        if any(keyword in words if keyword in {"ram", "red"} else keyword in q
+               for keyword in keywords):
             return route
     return "general"

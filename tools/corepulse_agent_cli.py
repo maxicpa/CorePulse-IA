@@ -14,6 +14,7 @@ sys.path.insert(0, str(ROOT / "core"))
 
 from corepulse_ai.agent.langgraph_runtime import LangGraphAgentRuntime, LangGraphUnavailable  # noqa: E402
 from corepulse_ai.agent.orchestrator import CorePulseAgent  # noqa: E402
+from corepulse_ai.observability import TraceRecorder  # noqa: E402
 from corepulse_ai.providers import GroqProvider, MockProvider, OllamaProvider  # noqa: E402
 from corepulse_ai.runtime_config import load_shared_env  # noqa: E402
 
@@ -111,6 +112,7 @@ def main() -> int:
     )
     parser.add_argument("--reset-memory", action="store_true")
     parser.add_argument("--evidence", help="Ruta del JSON completo; por defecto se guarda en evidence/ep2/ejecuciones/.")
+    parser.add_argument("--trace-log", type=Path, help="JSONL de observabilidad EP3, sin contenido del usuario.")
     parser.add_argument("--json", action="store_true", help="Muestra el JSON completo en lugar del resumen de consola.")
     args = parser.parse_args()
 
@@ -131,6 +133,7 @@ def main() -> int:
         knowledge_dir=ROOT / "knowledge" / "corepulse_ai",
         memory_db=memory_db,
         output_dir=Path(args.output_dir),
+        observer=TraceRecorder(args.trace_log) if args.trace_log else None,
     )
     try:
         runtime = LangGraphAgentRuntime(**kwargs) if args.framework == "langgraph" else CorePulseAgent(**kwargs)

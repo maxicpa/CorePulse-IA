@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Monitor en vivo · CorePulse IA</title>
+  <link rel="stylesheet" href="dashboard.css">
+  <script defer src="live.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">CP</span> CorePulse<span class="muted"> IA</span></div>
+    <a class="nav-link" href="index.html">Campañas guardadas</a>
+  </header>
+  <main>
+    <div class="hero">
+      <div>
+        <h1>Monitor en vivo</h1>
+        <p>Etapas y resultados a medida que el agente escribe sus trazas.</p>
+      </div>
+      <div id="connection" class="badge live-connection" role="status">Conectando</div>
+    </div>
+    <form class="filters" aria-label="Filtros del monitor">
+      <label>Proveedor<select id="provider">
+        <option value="">Todos los proveedores</option>
+        <option value="groq">Groq</option>
+        <option value="ollama">Ollama</option>
+        <option value="mock">Mock</option>
+        <option value="fault_injected">Inyección de prueba</option>
+        <option value="custom">Otro</option>
+      </select></label>
+      <label>Resultado<select id="outcome">
+        <option value="">Todos los resultados</option>
+        <option value="open">Sin cierre</option>
+        <option value="ok">Correcto</option>
+        <option value="validation_rejected">Rechazo de validación</option>
+        <option value="exception">Excepción</option>
+        <option value="tool_error">Fallo de herramienta</option>
+      </select></label>
+      <button type="reset" class="button">Restablecer</button>
+    </form>
+    <section id="live-kpis" class="kpis live-kpis" aria-label="Indicadores operativos"></section>
+    <div class="details">
+      <section class="panel">
+        <div class="panel-head"><div><h2>Turnos recientes</h2><p id="live-note">Esperando trazas del agente.</p></div></div>
+        <div class="table-wrap">
+          <table><thead><tr><th>Turno</th><th>Proveedor</th><th>Estado</th><th>ms</th></tr></thead><tbody id="live-rows"></tbody></table>
+        </div>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><div><h2>Traza de ejecución</h2><p id="trace-id" class="mono"></p></div></div>
+        <p id="trace-summary"></p>
+        <div id="spans"></div>
+      </section>
+    </div>
+    <footer>Hasta 50 turnos recientes. Los indicadores de errores y latencia usan turnos cerrados. La precisión y la consistencia requieren una campaña con referencias.</footer>
+  </main>
+</body>
+</html>

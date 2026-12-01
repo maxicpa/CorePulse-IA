@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from pathlib import Path
 from typing import Any, Literal, TypedDict
+from ..observability import TraceRecorder, observed_run, span
 from ..providers import LLMProvider
 from .orchestrator import CorePulseAgent
 
@@ -27,14 +28,16 @@ class LangGraphAgentRuntime:
     framework_name = "langgraph"
 
     def __init__(self, provider: LLMProvider, knowledge_dir: str | Path, *,
-                 memory_db: str | Path, output_dir: str | Path):
+                 memory_db: str | Path, output_dir: str | Path,
+                 observer: TraceRecorder | None = None):
+        self.observer = observer
         try:
             from langgraph.graph import END, START, StateGraph
         except ImportError as exc:
             raise LangGraphUnavailable("Falta LangGraph. Ejecuta `python -m pip install -r requirements.txt`.") from exc
         self.agent = CorePulseAgent(provider, knowledge_dir, memory_db=memory_db, output_dir=output_dir)
         graph = StateGraph(AgentGraphState)
-        graph.add_node("intake", self._intake_node)
+        graph.add_node("intake", self._timed_node("intake", self._intake_node))
         stages = {
             "memory_recall": self.agent.recall, "planning": self.agent.plan,
             "consult_telemetry": self.agent.consult_telemetry,
@@ -44,7 +47,7 @@ class LangGraphAgentRuntime:
             "write_case_report": self.agent.write, "memory_persist": self.agent.persist}
         for name, method in stages.items():
             graph.add_node(name, self._stage_node(name, method))
-        graph.add_node("finalize", self._finalize_node)
+        graph.add_node("finalize", self._timed_node("finalize", self._finalize_node))
         base = [START, "intake", "memory_recall", "planning", "consult_telemetry",
                 "consult_knowledge", "reason_conditions"]
         for left, right in zip(base, base[1:]):
@@ -67,10 +70,17 @@ class LangGraphAgentRuntime:
                 "orchestration_path": ["intake"]}
 
     @staticmethod
+    def _timed_node(name, node):
+        def execute(state: AgentGraphState) -> dict:
+            with span(name):
+                return node(state)
+        return execute
+
+    @staticmethod
     def _stage_node(name, method):
         def execute(state: AgentGraphState) -> dict:
             work = dict(state["work"])
-            method(work)
+            CorePulseAgent.run_stage(name, method, work)
             update = {"work": work, "orchestration_path": [*state["orchestration_path"], name]}
             if name.endswith("_review"):
                 update["branch"] = {"high_review": "high", "verification_review": "verification_required",
@@ -94,5 +104,8 @@ class LangGraphAgentRuntime:
 
     def run(self, query: str, telemetry: dict[str, Any], *, session_id: str = "default",
             write_report: bool | None = None) -> dict[str, Any]:
-        return self.graph.invoke({"query": query, "telemetry": telemetry, "session_id": session_id,
-                                  "write_report": write_report})["result"]
+        return observed_run(
+            self.observer, self.framework_name, self.agent.pipeline.provider.provider_name,
+            lambda: self.graph.invoke({"query": query, "telemetry": telemetry,
+                                       "session_id": session_id, "write_report": write_report})["result"],
+        )

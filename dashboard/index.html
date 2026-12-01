@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Observabilidad · CorePulse IA</title>
+  <link rel="stylesheet" href="dashboard.css">
+  <script defer src="antes.js"></script>
+  <script defer src="data.js"></script>
+  <script defer src="dashboard.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">CP</span> CorePulse<span class="muted"> IA</span></div>
+    <div class="top-links">
+      <a class="nav-link" id="live-link" href="http://127.0.0.1:8765/" hidden>Monitor en vivo</a>
+      <div id="campaign" class="subtle">Evaluación Parcial 3</div>
+    </div>
+  </header>
+  <main>
+    <div class="hero">
+      <div>
+        <h1>Observabilidad del agente</h1>
+        <p id="context">Monitoreo del agente de diagnóstico de mesa de ayuda.</p>
+      </div>
+      <div class="import">
+        <label class="button" for="file">Cargar métricas JSON</label>
+        <input type="file" id="file" accept=".json,application/json">
+        <p id="file-status" role="status"></p>
+      </div>
+    </div>
+    <form class="filters" aria-label="Filtros del dashboard">
+      <label>Campaña<select id="dataset">
+        <option value="after">Después de la corrección</option>
+        <option value="before">Antes de la corrección</option>
+      </select></label>
+      <label>Escenario<select id="case"></select></label>
+      <label>Perfil<select id="profile"></select></label>
+      <label>Resultado<select id="outcome"></select></label>
+      <button type="reset" class="button">Restablecer</button>
+    </form>
+    <section id="kpis" class="kpis" aria-label="Indicadores"></section>
+    <div class="plots">
+      <section class="panel">
+        <div class="panel-head"><div><h2>Latencia por escenario</h2><p>Duración total de cada turno</p></div><span class="unit">ms</span></div>
+        <div class="legend"><span><i class="p50"></i> p50</span><span><i class="p95"></i> p95</span></div>
+        <div id="latency"></div>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><div><h2>CPU por escenario</h2><p>Mediana de tiempo de proceso por turno</p></div><span class="unit">ms CPU</span></div>
+        <div class="legend"><span><i class="cpu"></i> p50</span></div>
+        <div id="cpu"></div>
+      </section>
+    </div>
+    <div class="details">
+      <section class="panel">
+        <div class="panel-head"><div><h2>Turnos y resultados</h2><p id="run-count">Selecciona un turno para inspeccionar su traza.</p></div></div>
+        <div class="table-wrap">
+          <table><thead><tr><th>Escenario</th><th>Rep./turno</th><th>Estado</th><th>ms</th></tr></thead><tbody id="rows"></tbody></table>
+        </div>
+      </section>
+      <section class="panel" id="trace-panel">
+        <div class="panel-head"><div><h2>Traza de ejecución</h2><p id="trace-id" class="mono"></p></div></div>
+        <p id="trace-summary"></p>
+        <div id="checks"></div>
+        <div id="spans"></div>
+      </section>
+    </div>
+    <footer>Precisión sobre turnos con referencia funcional. Consistencia por pares de respuestas válidas del mismo caso y turno. Los perfiles de fallo son ejercicios controlados.</footer>
+  </main>
+</body>
+</html>

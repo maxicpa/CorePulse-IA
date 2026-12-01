@@ -10,6 +10,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from ..observability import span
 from ..sanitization import sanitize_context
 from ..conversation import MAX_MESSAGES, MAX_CHARS_PER_MESSAGE
 from .semantic import DIMENSIONS, MIN_SIMILARITY, MODEL_NAME, get_encoder
@@ -127,24 +128,26 @@ class LongTermMemory:
         safe_metadata.pop("api_key", None)
         safe_metadata.pop("GROQ_API_KEY", None)
         created = datetime.now(timezone.utc).isoformat()
-        vector = get_encoder().encode([clean])[0]
-        with self._connect() as con:
-            cur = con.execute(
-                """
-                INSERT INTO memories(session_id, kind, content, metadata_json, created_at_utc, embedding_json, embedding_model)
-                VALUES (?, ?, ?, ?, ?, ?, ?)
-                """,
-                (
-                    session_id,
-                    str(kind),
-                    clean,
-                    json.dumps(safe_metadata, ensure_ascii=False, sort_keys=True),
-                    created,
-                    json.dumps(vector),
-                    MODEL_NAME,
-                ),
-            )
-            return int(cur.lastrowid)
+        with span("memory.embed"):
+            vector = get_encoder().encode([clean])[0]
+        with span("memory.sqlite_insert"):
+            with self._connect() as con:
+                cur = con.execute(
+                    """
+                    INSERT INTO memories(session_id, kind, content, metadata_json, created_at_utc, embedding_json, embedding_model)
+                    VALUES (?, ?, ?, ?, ?, ?, ?)
+                    """,
+                    (
+                        session_id,
+                        str(kind),
+                        clean,
+                        json.dumps(safe_metadata, ensure_ascii=False, sort_keys=True),
+                        created,
+                        json.dumps(vector),
+                        MODEL_NAME,
+                    ),
+                )
+                return int(cur.lastrowid)
 
     def recent(self, session_id: str, limit: int = 5) -> list[MemoryRecord]:
         with self._connect() as con:

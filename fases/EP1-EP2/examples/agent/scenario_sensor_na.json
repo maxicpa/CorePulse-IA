@@ -1,0 +1,18 @@
+{
+  "scenario_id": "sensor_ausente_adaptativo",
+  "description": "El agente debe cambiar a verificación cuando la CPU está alta pero la temperatura no es verificable.",
+  "session_id": "INC-2026-NA",
+  "turns": [
+    {
+      "query": "Analiza la CPU y decide el siguiente paso sin inventar la temperatura.",
+      "telemetry": {
+        "cpu_vendor": "AMD",
+        "cpu_model": "AMD Ryzen 7 5800H",
+        "cpu_usage": 96,
+        "cpu_temperature": "N/A",
+        "ram_usage": 72
+      },
+      "write_report": false
+    }
+  ]
+}
