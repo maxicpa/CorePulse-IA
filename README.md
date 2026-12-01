@@ -8,11 +8,11 @@ CorePulse diagnostica incidentes de mesa de ayuda a partir de telemetría, fuent
 
 | Fase | Material |
 | --- | --- |
-| EP1 · Pipeline LLM y RAG | [Documentación del pipeline](fases/EP1-EP2/docs/corepulse_ai/) y [pruebas originales](fases/EP1-EP2/tests/corepulse_ai/). |
-| EP2 · Agente y memoria | [Entrega histórica completa](fases/EP1-EP2/README.md), [informe](fases/EP1-EP2/documentos/Informe_EP2_CorePulse_IA.pdf) y [presentación](fases/EP1-EP2/documentos/Presentacion_EP2_CorePulse_IA.pptx). |
+| EP1 · Pipeline LLM y RAG | [Entrega EP1](fases/EP1/README.md), [documentación](fases/EP1/docs/corepulse_ai/) y [pruebas originales](fases/EP1/tests/corepulse_ai/). |
+| EP2 · Agente y memoria | [Entrega EP2](fases/EP2/README.md), [informe](fases/EP2/documentos/Informe_EP2_CorePulse_IA.pdf) y [presentación](fases/EP2/documentos/Presentacion_EP2_CorePulse_IA.pptx). |
 | EP3 · Observabilidad | [Presentación para la defensa](docs/Presentacion_EP3_CorePulse_IA.pptx), [informe](docs/Informe_EP3_CorePulse_IA.pdf) y [dashboard](dashboard/index.html). |
 
-La raíz contiene el programa acumulado actual. La carpeta histórica conserva la estructura original para reproducir los comandos de las primeras evaluaciones desde esa carpeta.
+La raíz contiene el programa acumulado y los entregables de la EP3. Cada entrega anterior tiene su propia carpeta. Para reproducir la EP1 o la EP2, abre una terminal en la carpeta de esa evaluación y sigue su README.
 
 ## Entrega
 
@@ -71,7 +71,8 @@ Dos campañas ejecutaron los mismos siete escenarios ocho veces. En el perfil ba
 | --- | --- |
 | `core/` | Agente, RAG, memoria e instrumentación. |
 | `dashboard/` | Panel de campañas y monitor en vivo. |
-| `docs/` | Informe, diseño y guía de defensa. |
+| `docs/` | Informe, presentación, diseño y guía de defensa de la EP3. |
+| `fases/EP1/`, `fases/EP2/` | Entregas de las primeras dos evaluaciones. |
 | `evidence/ep3/` | Campañas de referencia, demostración del monitor y resultado JUnit. |
 | `examples/`, `knowledge/` | Escenarios de prueba y base de conocimiento. |
 | `tests/`, `tools/` | Pruebas y comandos de ejecución. |

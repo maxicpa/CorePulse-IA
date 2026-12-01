@@ -35,4 +35,4 @@ Thumbs.db
 !/evidence/ep3/monitor/
 
 # Evidencias SQLite incluidas en la entrega académica histórica
-!/fases/EP1-EP2/evidence/**/*.sqlite3
+!/fases/EP2/evidence/**/*.sqlite3
