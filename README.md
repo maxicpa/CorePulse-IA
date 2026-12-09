@@ -19,7 +19,7 @@ La raíz contiene el programa acumulado. Para reproducir la EP1 o la EP2, abre u
 
 El material está en [docs/EFT](docs/EFT/). El notebook extrae una copia del código y permite repetir la demo, las pruebas y la campaña sin clonar el repositorio. En Windows, [DEMO_EFT.cmd](docs/EFT/DEMO_EFT.cmd) usa el entorno local para demostrar los tres turnos del agente. El dashboard de la raíz puede importar [las métricas del EFT](docs/EFT/evidencia/metrics.json).
 
-La versión técnica verificada incluye un informe PDF con campos editables. La entrega académica requiere confirmar el caso con el docente y completar los campos de fundamentación, conclusiones y reflexiones del equipo.
+El informe documenta el caso de referencia de soporte CETECOM, la arquitectura, las pruebas y los resultados. La página 9 contiene los campos para las reflexiones individuales.
 
 ## Entrega
 

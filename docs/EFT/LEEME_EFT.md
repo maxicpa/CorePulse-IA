@@ -2,17 +2,13 @@
 
 ## Qué se entrega
 
-- **Informe_EFT_CorePulse_IA.pdf**. Antes de enviarlo, completa en las páginas 8 y 9 el caso y la referencia aprobada por el docente, las decisiones y conclusiones propias del equipo y las reflexiones individuales. Abre el PDF en un visor que permita completar formularios. Tras escribir, guarda una copia y vuelve a abrirla para comprobar que quedaron los cinco campos.
+- **Informe_EFT_CorePulse_IA.pdf**. El caso CETECOM y el cierre técnico están documentados. Antes de enviar, cada integrante completa su reflexión en la página 9, guarda el PDF y comprueba que el texto quedó registrado.
 - **CorePulse_IA_EFT.ipynb**. En Colab, usa Archivo → Subir notebook y selecciona este archivo. En Jupyter, ábrelo con un kernel Python 3.12. Ejecuta las secciones 1 a 5 en orden. El código, los escenarios, las fuentes y las pruebas están incluidos. [Ayuda oficial de Colab](https://research.google.com/colaboratory/faq.html?hl=en). La primera preparación requiere conexión para instalar dependencias y descargar MiniLM. La demostración con el proveedor simulado funciona sin clave de API.
 - Sube el PDF y el notebook a AVA y envía la copia al correo docente, según la pauta. Usa **Presentacion_EFT_CorePulse_IA.pptx** como apoyo de la defensa individual.
 
-## Caso para confirmar con el docente
+## Caso de referencia
 
-La propuesta toma el servicio de soporte de salas y laboratorios de Duoc UC como contexto organizacional y usa datos sintéticos para la demo. La documentación pública identifica a CETECOM como prestador de soporte y describe la infraestructura de Valparaíso. [Ficha del servicio](https://www2.duoc.cl/sites/default/files/salas_y_laboratorios_v2.pdf#page=1) · [Sede Valparaíso](https://tuprimerpaso.duoc.cl/valparaiso/).
-
-Puedes consultar al docente con este texto:
-
-> Hola, profe. Para la EFT queremos usar como caso real el soporte de salas y laboratorios de Duoc UC. La referencia es la ficha institucional de CETECOM y la demostración de CorePulse usa telemetría sintética. ¿Podemos usar esa documentación para el examen o hay otra fuente asignada que debamos usar?
+Soporte de salas y laboratorios CETECOM en Duoc UC Valparaíso. La demo utiliza telemetría sintética. [Ficha del servicio](https://www2.duoc.cl/sites/default/files/salas_y_laboratorios_v2.pdf#page=1).
 
 ## Ensayo desde la carpeta principal
 
@@ -27,7 +23,7 @@ Espera tres turnos con validación correcta. El primero continúa el monitoreo. 
 
 | Tiempo | Acción |
 | --- | --- |
-| 0:00–1:50 | Presenta el caso validado, la necesidad de soporte y un ejemplo de prompt con temperatura N/A. |
+| 0:00–1:50 | Presenta el caso CETECOM, la necesidad de soporte y un ejemplo de prompt con temperatura N/A. |
 | 1:50–2:45 | Explica qué hacen LangGraph, las reglas, el LLM, el validador y SQLite. |
 | 2:45–4:15 | Muestra el turno 2 con escalamiento y el turno 3 con memoria e informe. |
 | 4:15–5:35 | En el dashboard, usa **Perfil → Base**. Alterna **Antes de la corrección** y **Después de la corrección**. La precisión pasa de 40/48 a 48/48 y la consistencia queda en 168/168. |
