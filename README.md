@@ -11,8 +11,15 @@ CorePulse diagnostica incidentes de mesa de ayuda a partir de telemetría, fuent
 | EP1 · Pipeline LLM y RAG | [Entrega EP1](fases/EP1/README.md), [documentación](fases/EP1/docs/corepulse_ai/) y [pruebas originales](fases/EP1/tests/corepulse_ai/). |
 | EP2 · Agente y memoria | [Entrega EP2](fases/EP2/README.md), [informe](fases/EP2/documentos/Informe_EP2_CorePulse_IA.pdf) y [presentación](fases/EP2/documentos/Presentacion_EP2_CorePulse_IA.pptx). |
 | EP3 · Observabilidad | [Presentación para la defensa](docs/Presentacion_EP3_CorePulse_IA.pptx), [informe](docs/Informe_EP3_CorePulse_IA.pdf) y [dashboard](dashboard/index.html). |
+| EFT · Evaluación Final Transversal | [Guía de entrega y defensa](docs/EFT/LEEME_EFT.md), [notebook](docs/EFT/CorePulse_IA_EFT.ipynb), [informe editable](docs/EFT/Informe_EFT_CorePulse_IA.pdf) y [presentación](docs/EFT/Presentacion_EFT_CorePulse_IA.pptx). |
 
-La raíz contiene el programa acumulado y los entregables de la EP3. Cada entrega anterior tiene su propia carpeta. Para reproducir la EP1 o la EP2, abre una terminal en la carpeta de esa evaluación y sigue su README.
+La raíz contiene el programa acumulado. Para reproducir la EP1 o la EP2, abre una terminal en la carpeta de esa evaluación y sigue su README.
+
+## Evaluación Final Transversal
+
+El material está en [docs/EFT](docs/EFT/). El notebook extrae una copia del código y permite repetir la demo, las pruebas y la campaña sin clonar el repositorio. En Windows, [DEMO_EFT.cmd](docs/EFT/DEMO_EFT.cmd) usa el entorno local para demostrar los tres turnos del agente. El dashboard de la raíz puede importar [las métricas del EFT](docs/EFT/evidencia/metrics.json).
+
+La versión técnica verificada incluye un informe PDF con campos editables. La entrega académica requiere confirmar el caso con el docente y completar los campos de fundamentación, conclusiones y reflexiones del equipo.
 
 ## Entrega
 

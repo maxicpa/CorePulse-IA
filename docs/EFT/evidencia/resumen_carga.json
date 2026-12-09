@@ -1,0 +1,204 @@
+{
+  "metodologia": {
+    "implementacion": "LangGraph",
+    "proveedor": "mock",
+    "python": "3.12.10",
+    "sistema": "Windows",
+    "intervalo_entre_inicios_segundos": 120,
+    "repeticiones_por_escenario": 4,
+    "campanas_por_bloque": 4,
+    "bloque_carga": [
+      1,
+      2,
+      4,
+      4,
+      2,
+      1,
+      4,
+      1,
+      2,
+      2,
+      4,
+      1
+    ]
+  },
+  "duracion_total_segundos": 1351.6,
+  "resultados": [
+    {
+      "simultaneas": 1,
+      "bloques": 4,
+      "turnos": 576,
+      "correctos": 576,
+      "mediana_turnos_por_segundo": 2.85,
+      "mediana_p95_base_ms": 200.8,
+      "min_p95_base_ms": 92.7,
+      "max_p95_base_ms": 311.0
+    },
+    {
+      "simultaneas": 2,
+      "bloques": 4,
+      "turnos": 576,
+      "correctos": 576,
+      "mediana_turnos_por_segundo": 5.39,
+      "mediana_p95_base_ms": 214.0,
+      "min_p95_base_ms": 97.4,
+      "max_p95_base_ms": 330.4
+    },
+    {
+      "simultaneas": 4,
+      "bloques": 4,
+      "turnos": 576,
+      "correctos": 576,
+      "mediana_turnos_por_segundo": 5.3,
+      "mediana_p95_base_ms": 310.5,
+      "min_p95_base_ms": 115.7,
+      "max_p95_base_ms": 330.0
+    }
+  ],
+  "bloques": [
+    {
+      "bloque": 1,
+      "paralelismo": 1,
+      "campanas": 4,
+      "turnos": 144,
+      "turnos_esperados": 144,
+      "base": 96,
+      "segundos": 107.234,
+      "turnos_por_segundo": 1.343,
+      "p95_base_ms": 307.329,
+      "inicio_relativo_s": 0.0
+    },
+    {
+      "bloque": 2,
+      "paralelismo": 2,
+      "campanas": 4,
+      "turnos": 144,
+      "turnos_esperados": 144,
+      "base": 96,
+      "segundos": 53.422,
+      "turnos_por_segundo": 2.696,
+      "p95_base_ms": 328.67,
+      "inicio_relativo_s": 120.0
+    },
+    {
+      "bloque": 3,
+      "paralelismo": 4,
+      "campanas": 4,
+      "turnos": 144,
+      "turnos_esperados": 144,
+      "base": 96,
+      "segundos": 27.047,
+      "turnos_por_segundo": 5.324,
+      "p95_base_ms": 310.379,
+      "inicio_relativo_s": 240.0
+    },
+    {
+      "bloque": 4,
+      "paralelismo": 4,
+      "campanas": 4,
+      "turnos": 144,
+      "turnos_esperados": 144,
+      "base": 96,
+      "segundos": 27.844,
+      "turnos_por_segundo": 5.172,
+      "p95_base_ms": 329.996,
+      "inicio_relativo_s": 360.0
+    },
+    {
+      "bloque": 5,
+      "paralelismo": 2,
+      "campanas": 4,
+      "turnos": 144,
+      "turnos_esperados": 144,
+      "base": 96,
+      "segundos": 55.062,
+      "turnos_por_segundo": 2.615,
+      "p95_base_ms": 330.389,
+      "inicio_relativo_s": 480.0
+    },
+    {
+      "bloque": 6,
+      "paralelismo": 1,
+      "campanas": 4,
+      "turnos": 144,
+      "turnos_esperados": 144,
+      "base": 96,
+      "segundos": 100.687,
+      "turnos_por_segundo": 1.43,
+      "p95_base_ms": 311.032,
+      "inicio_relativo_s": 600.0
+    },
+    {
+      "bloque": 7,
+      "paralelismo": 4,
+      "campanas": 4,
+      "turnos": 144,
+      "turnos_esperados": 144,
+      "base": 96,
+      "segundos": 27.328,
+      "turnos_por_segundo": 5.269,
+      "p95_base_ms": 310.641,
+      "inicio_relativo_s": 720.0
+    },
+    {
+      "bloque": 8,
+      "paralelismo": 1,
+      "campanas": 4,
+      "turnos": 144,
+      "turnos_esperados": 144,
+      "base": 96,
+      "segundos": 33.797,
+      "turnos_por_segundo": 4.261,
+      "p95_base_ms": 94.366,
+      "inicio_relativo_s": 840.0
+    },
+    {
+      "bloque": 9,
+      "paralelismo": 2,
+      "campanas": 4,
+      "turnos": 144,
+      "turnos_esperados": 144,
+      "base": 96,
+      "segundos": 17.797,
+      "turnos_por_segundo": 8.091,
+      "p95_base_ms": 99.399,
+      "inicio_relativo_s": 960.0
+    },
+    {
+      "bloque": 10,
+      "paralelismo": 2,
+      "campanas": 4,
+      "turnos": 144,
+      "turnos_esperados": 144,
+      "base": 96,
+      "segundos": 16.672,
+      "turnos_por_segundo": 8.637,
+      "p95_base_ms": 97.427,
+      "inicio_relativo_s": 1080.0
+    },
+    {
+      "bloque": 11,
+      "paralelismo": 4,
+      "campanas": 4,
+      "turnos": 144,
+      "turnos_esperados": 144,
+      "base": 96,
+      "segundos": 9.844,
+      "turnos_por_segundo": 14.628,
+      "p95_base_ms": 115.701,
+      "inicio_relativo_s": 1200.0
+    },
+    {
+      "bloque": 12,
+      "paralelismo": 1,
+      "campanas": 4,
+      "turnos": 144,
+      "turnos_esperados": 144,
+      "base": 96,
+      "segundos": 31.312,
+      "turnos_por_segundo": 4.599,
+      "p95_base_ms": 92.691,
+      "inicio_relativo_s": 1320.0
+    }
+  ]
+}
