@@ -23,15 +23,17 @@ Espera tres turnos con validación correcta. El primero continúa el monitoreo. 
 
 | Tiempo | Acción |
 | --- | --- |
-| 0:00–1:50 | Presenta el caso CETECOM, la necesidad de soporte y un ejemplo de prompt con temperatura N/A. |
-| 1:50–2:45 | Explica qué hacen LangGraph, las reglas, el LLM, el validador y SQLite. |
-| 2:45–4:15 | Muestra el turno 2 con escalamiento y el turno 3 con memoria e informe. |
-| 4:15–5:35 | En el dashboard, usa **Perfil → Base**. Alterna **Antes de la corrección** y **Después de la corrección**. La precisión pasa de 40/48 a 48/48 y la consistencia queda en 168/168. |
-| 5:35–6:35 | Selecciona **Perfil → Salida inválida** y abre una fila. Muestra **llm.validate** y **write_case_report**. |
-| 6:35–7:45 | Explica qué mejora priorizarías, cómo la medirías y qué controles pedirías antes de usar casos reales. |
-| 7:45–8:30 | Usa la diapositiva 9, **Conclusiones**, para cerrar con continuidad, precisión y bloqueo de salidas inválidas. Expón tu conclusión y abre preguntas. |
+| 0:00–1:35 | Láminas 1–3. Presenta el caso CETECOM, la necesidad de soporte y el ejemplo de temperatura N/A. |
+| 1:35–2:15 | Lámina 4. Muestra la telemetría del turno 2 y distingue las fuentes internas de las externas. |
+| 2:15–3:00 | Lámina 5. Explica qué hacen LangGraph, las reglas de Python, el LLM, el validador y SQLite. |
+| 3:00–4:20 | Lámina 6. Pasa a la demo y muestra el escalamiento del turno 2 y el informe del turno 3. |
+| 4:20–5:30 | Lámina 7. En el dashboard, usa **Perfil → Base** y alterna campañas. La precisión pasa de 40/48 a 48/48 y la consistencia queda en 168/168. |
+| 5:30–6:25 | Lámina 8. En **Perfil → Salida inválida**, abre un turno y muestra **llm.validate** y **write_case_report**. |
+| 6:25–7:10 | Lámina 9. Vuelve al PowerPoint. Compara los 68,7 y 190,3 ms de latencia mediana y los 117,2 ms de CPU en ambos casos. |
+| 7:10–8:20 | Lámina 10. Explica qué mejora priorizarías, cómo la medirías y qué controles pedirías para un piloto. |
+| 8:20–9:00 | Lámina 11. Cierra con continuidad, precisión y bloqueo de salidas inválidas. |
 
-El encargo pesa 20 % y la defensa individual 80 % dentro de la EFT. La defensa dura un máximo de 10 minutos. Ensaya la exposición en unos 8:30 para dejar margen a las preguntas. Abre la consola y el navegador antes de exponer.
+El encargo pesa 20 % y la defensa individual 80 % dentro de la EFT. La defensa dura un máximo de 10 minutos. Ensaya la exposición en unos 9:00 para dejar margen a las preguntas. Abre la consola y el navegador antes de exponer.
 
 ## Comprobación rápida antes de exponer
 
